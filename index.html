@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahnoor Abbasi | Business Analytics and Applied AI</title>
+<meta name="description" content="Mahnoor Abbasi is a Business Analytics graduate student specializing in AI at the University of Rochester, with a background in FMCG sales and key account management.">
+<script>document.documentElement.className += " js";</script>
+<style>
+/* Fonts are self-hosted in /fonts so the page renders the same offline and on GitHub Pages. */
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000; font-style: normal; font-display: swap;
+}
+
+:root {
+  --bg: #F8F7F3;
+  --ink: #262522;
+  --plum: #713B47;
+  --olive: #626B50;
+  --muted: #706D67;
+  --line: #DDD9D1;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.2; letter-spacing: -0.005em; margin: 0; font-optical-sizing: auto; }
+p { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--plum); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { color: var(--plum); }
+:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; border-radius: 1px; }
+button { font: inherit; color: inherit; }
+.wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: var(--gutter); }
+.muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: var(--gutter); top: -4rem; background: var(--bg); padding: 0.5rem 0.75rem; border: 1px solid var(--line); z-index: 20; }
+.skip:focus { top: 0.5rem; }
+section[id], div[id] { scroll-margin-top: 4rem; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+.brand { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; text-decoration: none; }
+.nav { display: flex; gap: 1.75rem; font-size: 0.95rem; }
+.nav a { text-decoration: none; padding-block: 0.25rem; border-bottom: 1px solid transparent; }
+.nav a:hover { color: var(--plum); border-bottom-color: var(--plum); }
+.menu-btn { display: none; background: none; border: 0; padding: 0.4rem 0; font-size: 0.95rem; cursor: pointer; }
+.menu-btn::after { content: "+"; margin-left: 0.4rem; }
+.menu-btn[aria-expanded="true"]::after { content: "\2212"; }
+
+/* shared section structure */
+.block { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+.block > .wrap > h2, .sec-title { font-size: clamp(1.6rem, 2.6vw, 2rem); margin-bottom: 1.75rem; }
+.cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1.25rem, 3vw, 2.5rem); }
+
+/* hero */
+.hero { padding-block: clamp(2rem, 5vw, 3.75rem) clamp(2.25rem, 5vw, 3.75rem); }
+.hero .cols { align-items: center; row-gap: 2rem; }
+.hero-text { grid-column: 1 / span 7; }
+.hero h1 { font-size: clamp(2.2rem, 4.4vw, 3rem); margin-bottom: 1.25rem; }
+.lead { font-size: 1.125rem; max-width: 36rem; }
+.lead + .lead { margin-top: 0.9rem; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.75rem; font-size: 0.975rem; }
+.hero-links .primary { color: var(--plum); font-weight: 500; }
+.portrait { grid-column: 9 / span 4; margin: 0; position: relative; }
+.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; background: var(--line); }
+.portrait figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+.ph { display: none; align-items: center; justify-content: center; text-align: center; border: 1px dashed var(--muted); background: rgba(38, 37, 34, 0.03); color: var(--muted); font-size: 0.875rem; padding: 1.25rem; line-height: 1.45; }
+.portrait .ph { aspect-ratio: 4 / 5; }
+.missing > img { display: none; }
+.missing > .ph { display: flex; }
+
+/* featured research chart */
+.research .cols { row-gap: 1.75rem; align-items: start; }
+.research-intro { grid-column: 1 / span 5; }
+.research-intro h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.chart-sub { color: var(--muted); }
+.seg { display: flex; gap: 1.5rem; margin-top: 1.25rem; border-bottom: 1px solid var(--line); }
+.seg button { background: none; border: 0; padding: 0.35rem 0; margin-bottom: -1px; border-bottom: 2px solid transparent; cursor: pointer; font-size: 0.975rem; color: var(--muted); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { color: var(--ink); font-weight: 500; border-bottom-color: var(--plum); }
+.takeaway { margin-top: 1.25rem; padding-left: 1rem; border-left: 2px solid var(--plum); }
+.chart-body { grid-column: 7 / span 6; }
+.ladder { list-style: none; margin: 0; padding: 0; }
+.rung { display: grid; grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr); gap: 0.25rem 1rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.rung:first-child { border-top: 0; padding-top: 0.2rem; }
+.lab { font-size: 0.9rem; line-height: 1.35; }
+.k-iv .lab, .k-check .lab { font-weight: 500; }
+.track { position: relative; height: 1.15rem; }
+.track::after { content: ""; position: absolute; left: var(--ref); top: -0.75rem; bottom: -0.75rem; border-left: 1px dashed rgba(38, 37, 34, 0.45); }
+.bar-fill { display: flex; height: 100%; width: var(--w); }
+.bar-fill i { display: block; background: var(--olive); }
+.bar-fill i.over { background: repeating-linear-gradient(135deg, var(--plum) 0 2px, rgba(113, 59, 71, 0.14) 2px 5px); }
+.val { position: absolute; left: var(--w); top: 50%; transform: translateY(-50%); margin-left: 0.5rem; font-size: 0.9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k-naive .val { color: var(--plum); font-weight: 500; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.4rem; vertical-align: -0.1em; background: var(--olive); }
+.legend .lg-over::before { background: repeating-linear-gradient(135deg, var(--plum) 0 2px, rgba(113, 59, 71, 0.14) 2px 5px); }
+.legend .lg-ref::before { width: 0; height: 0.9rem; background: none; border-left: 1px dashed rgba(38, 37, 34, 0.6); margin-right: 0.55rem; }
+.key { margin-top: 0.9rem; font-size: 0.85rem; color: var(--muted); max-width: 34rem; }
+.chart-link { margin-top: 0.9rem; font-size: 0.95rem; }
+
+/* projects: shared */
+.proj-meta { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem; }
+.proj h3 { font-size: clamp(1.5rem, 2.4vw, 1.85rem); }
+.sum + .sum { margin-top: 0.8rem; }
+.sum { margin-top: 0.9rem; }
+.res { margin-top: 1rem; padding-left: 1rem; border-left: 2px solid var(--olive); }
+.res b, .sum b { font-weight: 500; }
+.tools { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
+.plinks { margin-top: 0.9rem; font-size: 0.95rem; }
+.feature { padding-block: clamp(2rem, 4.5vw, 3rem); border-top: 1px solid var(--line); }
+.projects > .wrap > .sec-title { margin-bottom: 0.25rem; }
+.fig { margin: 0; }
+.fig img { width: 100%; mix-blend-mode: multiply; }
+.fig figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); max-width: 44rem; }
+.shot { aspect-ratio: 16 / 10; }
+
+/* feature 1: price intelligence (text left, evidence right, 2x2 notes below) */
+.f1 .cols { row-gap: 2rem; align-items: start; }
+.f1-text { grid-column: 1 / span 5; }
+.f1-evidence { grid-column: 7 / span 6; display: grid; gap: 1.5rem; }
+.acc { border-top: 1px solid var(--line); padding-top: 1rem; }
+.acc h4 { font-family: var(--sans); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.75rem; letter-spacing: 0; }
+.acc-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 3.5rem; gap: 0.75rem; align-items: center; font-size: 0.9rem; padding-block: 0.25rem; }
+.acc-bar { height: 0.9rem; background: rgba(38, 37, 34, 0.06); }
+.acc-bar i { display: block; height: 100%; width: var(--w); background: var(--muted); }
+.acc-row.final .acc-bar i { background: var(--olive); }
+.acc-row.final span:last-child { font-weight: 500; }
+.acc-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.acc-note { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+.f1-notes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem); margin: 0.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.f1-notes h4 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+.f1-notes p { font-size: 1rem; }
+
+/* feature 2: causal impact (title left, text right, wide figure, ruled table) */
+.f2 .cols { row-gap: 1.75rem; align-items: start; }
+.f2-head { grid-column: 1 / span 4; }
+.f2-lede { grid-column: 5 / span 8; }
+.f2-lede .sum:first-child { margin-top: 0; }
+.f2-fig { grid-column: 1 / -1; padding-block: 0.5rem 0; }
+.f2-side { grid-column: 1 / span 4; }
+.f2-table { grid-column: 5 / span 8; margin: 0; }
+.f2-table > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line); }
+.f2-table > div:first-child { border-top: 0; padding-top: 0; }
+.f2-table dt { font-family: var(--serif); font-weight: 500; font-size: 1.05rem; }
+.f2-table dd { margin: 0; }
+.f2-side .fig figcaption { margin-top: 0.5rem; }
+.fig-scroll { overflow-x: auto; }
+
+/* feature 3: conjoint (chart left, text right, run-in notes in two text columns) */
+.f3 .cols { row-gap: 1.75rem; align-items: start; }
+.f3-chart { grid-column: 1 / span 7; }
+.f3-text { grid-column: 9 / span 4; }
+.f3-text h3 { margin-bottom: 0; }
+.f3-notes { grid-column: 1 / -1; column-count: 2; column-gap: clamp(1.25rem, 3vw, 2.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.f3-notes p { break-inside: avoid; margin-bottom: 0.8rem; }
+.f3-notes b { font-weight: 500; font-family: var(--serif); font-size: 1.05rem; }
+.wtp { margin: 0; }
+.wtp h4 { font-family: var(--sans); font-size: 0.9rem; font-weight: 500; letter-spacing: 0; margin-bottom: 0.25rem; }
+.wtp-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+.wtp-grp { font-size: 0.85rem; color: var(--muted); padding: 0.9rem 0 0.25rem; border-top: 1px solid var(--line); margin-top: 0.5rem; }
+.wtp-grp:first-of-type { border-top: 0; margin-top: 0; }
+.wtp ul { list-style: none; margin: 0; padding: 0; }
+.wtp li { display: grid; grid-template-columns: 8.25rem minmax(0, 1fr) 3.25rem; gap: 0.75rem; align-items: center; padding-block: 0.3rem; font-size: 0.9rem; }
+.wtp .wv { text-align: right; font-variant-numeric: tabular-nums; }
+.wtp-track { position: relative; height: 1.4rem;
+  background:
+    linear-gradient(var(--line), var(--line)) 20.83% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 41.67% 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(38, 37, 34, 0.55), rgba(38, 37, 34, 0.55)) 62.5% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 83.33% 0 / 1px 100% no-repeat; }
+.stem { position: absolute; top: 50%; height: 2px; margin-top: -1px; }
+.dot { position: absolute; top: 50%; width: 0.75rem; height: 0.75rem; margin: -0.375rem 0 0 -0.375rem; border-radius: 50%; border: 2px solid; }
+.pos .stem { background: var(--olive); }
+.pos .dot { border-color: var(--olive); background: var(--olive); }
+.neg .stem { background: var(--plum); }
+.neg .dot { border-color: var(--plum); background: var(--plum); }
+.ns .dot { background: var(--bg); }
+.pos .wv { color: var(--olive); }
+.neg .wv { color: var(--plum); }
+.wtp-axis { position: relative; height: 1.2rem; margin: 0.35rem 4rem 0 9rem; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wtp-axis span { position: absolute; transform: translateX(-50%); }
+.wtp-key { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); max-width: 36rem; }
+details.exhibit { margin-top: 1.25rem; font-size: 0.95rem; }
+details.exhibit summary { cursor: pointer; width: fit-content; }
+details.exhibit .fig { margin-top: 0.75rem; max-width: 34rem; }
+details.exhibit .fig img { mix-blend-mode: normal; border-radius: 2px; }
+
+/* compact project list */
+.more-title { font-size: 1.4rem; margin-top: 1rem; padding-top: clamp(2rem, 4.5vw, 3rem); border-top: 1px solid var(--line); }
+.more-list { margin-top: 1rem; border-bottom: 1px solid var(--line); }
+details.more { border-top: 1px solid var(--line); }
+details.more > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem) 1.25rem; gap: 1rem; align-items: baseline; padding: 1rem 0; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: "+"; grid-column: 3; text-align: right; color: var(--muted); }
+details.more[open] > summary::after { content: "\2212"; }
+details.more > summary:hover .t { color: var(--plum); }
+.t { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; line-height: 1.25; }
+.c { font-size: 0.875rem; color: var(--muted); }
+.more-body { padding: 0 0 1.75rem; max-width: 46rem; }
+.more-body .sum:first-child { margin-top: 0; }
+.case { margin: 1.25rem 0 0; display: grid; gap: 0.85rem; }
+.case > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--line); }
+.case dt { font-family: var(--serif); font-weight: 500; font-size: 1.05rem; }
+.case dd { margin: 0; }
+
+/* about */
+.about .cols { row-gap: 2.5rem; align-items: start; }
+.about-main { grid-column: 1 / span 7; }
+.about-main p { max-width: 38rem; }
+.about-main p + p { margin-top: 0.9rem; }
+.skills { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 38rem; }
+.skills dl { margin: 0; display: grid; gap: 0.7rem; }
+.skills h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+.skills dl > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; font-size: 0.975rem; }
+.skills dt { color: var(--muted); }
+.skills dd { margin: 0; }
+.about-side { grid-column: 9 / span 4; display: grid; gap: 1.75rem; }
+.about-side h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+.about-side p { font-size: 0.975rem; }
+.about-side .edu + .edu { margin-top: 0.9rem; }
+.about-side .edu p:first-child { font-weight: 500; }
+.interests > div + div { margin-top: 0.9rem; }
+.interests p { color: var(--muted); }
+.interests h4 { font-family: var(--sans); font-size: 0.975rem; font-weight: 500; letter-spacing: 0; margin-bottom: 0.1rem; }
+
+/* experience */
+.exp-group + .exp-group { margin-top: 2.5rem; }
+.exp-group > h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+.role { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem clamp(1.25rem, 3vw, 2.5rem); padding-block: 1.4rem; border-top: 1px solid var(--line); }
+.when { font-size: 0.9rem; color: var(--muted); padding-top: 0.2rem; }
+.role h4 { font-size: 1.25rem; }
+.org { font-size: 0.95rem; color: var(--muted); margin: 0.1rem 0 0.7rem; }
+.role p + p { margin-top: 0.7rem; }
+.role-body p { max-width: 42rem; }
+
+/* contact */
+.contact .cols { row-gap: 1.75rem; align-items: start; }
+.contact-text { grid-column: 1 / span 7; }
+.contact-text p { max-width: 36rem; }
+.contact-links { grid-column: 9 / span 4; margin: 0; padding: 0; list-style: none; }
+.contact-links li { padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.contact-links li:last-child { border-bottom: 1px solid var(--line); }
+.contact-links a { display: block; text-decoration: none; }
+.contact-links a:hover { color: var(--plum); }
+.contact-links small { display: block; color: var(--muted); font-size: 0.8rem; }
+.mail { font-family: var(--serif); font-size: 1.35rem; word-break: break-word; }
+
+.foot { border-top: 1px solid var(--line); padding-block: 1.25rem 2rem; font-size: 0.9rem; color: var(--muted); }
+.foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; }
+
+/* tablet and below */
+@media (max-width: 960px) {
+  .hero-text, .portrait, .research-intro, .chart-body, .f1-text, .f1-evidence, .f2-head, .f2-lede, .f2-side, .f2-table,
+  .f3-chart, .f3-text, .about-main, .about-side, .contact-text, .contact-links { grid-column: 1 / -1; }
+  .portrait { max-width: 22rem; }
+  .hero .cols { align-items: start; }
+  .f3-text { order: -1; }
+  .f3-notes { column-count: 1; }
+  .about-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-side > .edu-wrap { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .js .menu-btn { display: inline-block; }
+  .js .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0.25rem var(--gutter) 0.75rem; }
+  .js .nav.open { display: flex; }
+  .js .nav a { padding-block: 0.65rem; border-bottom: 0; }
+  .nav { flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; }
+  .bar { flex-wrap: wrap; }
+  .rung { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 15rem; }
+  .fig-scroll img { min-width: 42rem; }
+  .f1-notes { grid-template-columns: minmax(0, 1fr); }
+  .f2-table > div, .case > div, .skills dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .role { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  details.more > summary { grid-template-columns: minmax(0, 1fr) 1.25rem; gap: 0.15rem 1rem; }
+  details.more > summary .c { grid-column: 1; grid-row: 2; }
+  details.more > summary::after { grid-column: 2; grid-row: 1; }
+  .wtp li { grid-template-columns: minmax(0, 1fr) 3rem; gap: 0.1rem 0.5rem; }
+  .wtp li .wl { grid-column: 1 / -1; }
+  .wtp li .wtp-track { grid-column: 1; }
+  .wtp-axis { margin: 0.35rem 3.5rem 0 0; }
+  .about-side { grid-template-columns: minmax(0, 1fr); }
+  .acc-row { grid-template-columns: 6rem minmax(0, 1fr) 3rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Mahnoor Abbasi</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<section class="hero" aria-labelledby="name">
+  <div class="wrap cols">
+    <div class="hero-text">
+      <h1 id="name">Mahnoor Abbasi</h1>
+      <p class="lead">I&rsquo;m Mahnoor, a Business Analytics graduate student specializing in AI at the University of Rochester. Before moving into analytics, I spent nearly three years working in sales and key account management at Coca-Cola, Reckitt and Shan Foods in Pakistan.</p>
+      <p class="lead">Much of my work involved understanding why customers buy, how they respond to pricing and promotions, and where businesses should invest. These are the questions I now explore through data science, experimentation and AI.</p>
+      <p class="hero-links">
+        <a class="primary" href="#work">Selected work</a>
+        <a href="https://linkedin.com/in/mahnoorabbasi">LinkedIn</a>
+        <a class="gh-profile" href="https://github.com/" hidden>GitHub</a>
+        <a href="mailto:mabbasi2@simon.rochester.edu">Email</a>
+      </p>
+    </div>
+
+    <!--
+      PORTRAIT: replace images/portrait.jpg with your own photo (keep the same file name).
+      Best at about 4:5 portrait, 900 px wide or more. The supplied photo is 436 x 545 px,
+      so a higher-resolution copy will look sharper on large and high-density screens.
+      If the file is missing, the placeholder below is shown instead.
+    -->
+    <figure class="portrait">
+      <img src="images/portrait.jpg" width="436" height="545" alt="Portrait of Mahnoor Abbasi" onerror="this.parentNode.classList.add('missing')">
+      <div class="ph" role="img" aria-label="Portrait placeholder">Placeholder: add your portrait as images/portrait.jpg (4:5 ratio)</div>
+      <figcaption>Rochester, New York</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div id="work">
+<section class="block research" aria-labelledby="h-research">
+  <div class="wrap">
+    <h2 id="h-research">Featured research</h2>
+    <div class="cols">
+      <div class="research-intro">
+        <h3 id="chart-title">How much does advertising increase website visits?</h3>
+        <p class="chart-sub" id="chart-sub"></p>
+        <div class="seg" role="group" aria-label="Outcome">
+          <button type="button" data-set="visits" aria-pressed="true">Visits</button>
+          <button type="button" data-set="conversions" aria-pressed="false">Purchases</button>
+        </div>
+        <p class="takeaway" id="takeaway" aria-live="polite"></p>
+      </div>
+      <div class="chart-body">
+        <ul class="ladder" id="ladder" aria-label="Estimated increase by method"></ul>
+        <div class="legend" aria-hidden="true">
+          <span class="lg-base">Up to the experimental estimate</span>
+          <span class="lg-over">Overestimate</span>
+          <span class="lg-ref">Dashed line: experimental estimate</span>
+        </div>
+        <p class="key">Values are percentage-point increases. The shaded portion shows how much each method overestimates the experimentally derived effect.</p>
+        <p class="chart-link"><a href="#proj-ads">Explore the Project</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block projects" aria-labelledby="h-projects" id="projects">
+  <div class="wrap">
+    <h2 class="sec-title" id="h-projects">Selected projects</h2>
+
+    <!-- 1. Price intelligence -->
+    <article class="proj feature f1" id="proj-price">
+      <div class="cols">
+        <div class="f1-text">
+          <p class="proj-meta">Agentic AI, University of Rochester</p>
+          <h3>AI-Powered Retail Price Intelligence</h3>
+          <p class="sum">Comparing prices across retailers becomes surprisingly difficult when identical products are listed under different names, package sizes and units of measurement.</p>
+          <p class="sum">Drawing on my experience in FMCG, I built and deployed a multi-agent AI system that retrieves product listings across six U.S. retailers, identifies equivalent products and standardizes prices for meaningful comparisons.</p>
+          <p class="res">Product matching accuracy improved from <b>82.6%</b> to <b>96.5%</b> when evaluated against manually verified listings.</p>
+          <p class="tools">LangGraph, ReAct agents, RAG with ChromaDB, MCP, SerpAPI, Python</p>
+          <p class="plinks"><a class="gh-proj" data-path="multi-agent-price-intelligence" href="#" hidden>View Project on GitHub</a></p>
+        </div>
+        <div class="f1-evidence">
+          <!--
+            SCREENSHOT PLACEHOLDER: save a screenshot of the price intelligence app as
+            images/price-intelligence-app.png and it will replace this block automatically.
+          -->
+          <figure class="fig">
+            <img class="shot" src="images/price-intelligence-app.png" alt="Screenshot of the price intelligence application" onerror="this.parentNode.classList.add('missing')" style="mix-blend-mode:normal;object-fit:cover">
+            <div class="ph shot" role="img" aria-label="Screenshot placeholder">Placeholder: add a screenshot of the price intelligence app as images/price-intelligence-app.png</div>
+          </figure>
+          <div class="acc">
+            <h4>Product matching accuracy</h4>
+            <div class="acc-row"><span>Initial version</span><div class="acc-bar"><i style="--w:82.6%"></i></div><span>82.6%</span></div>
+            <div class="acc-row final"><span>Final version</span><div class="acc-bar"><i style="--w:96.5%"></i></div><span>96.5%</span></div>
+            <p class="acc-note">Evaluated against manually verified listings. An improvement of 13.9 percentage points.</p>
+          </div>
+        </div>
+        <div class="f1-notes">
+          <div><h4>The challenge</h4><p>A product sold individually by one retailer may appear as a multipack under a slightly different name elsewhere. Comparing listed prices directly can therefore lead to misleading conclusions about which retailer offers better value.</p></div>
+          <div><h4>System architecture</h4><p>I used LangGraph to coordinate a supervisor agent and specialized ReAct agents that handle user queries and access pricing tools. The system retrieves listings through SerpAPI and uses structured outputs to organize product information. Conditional routing and reflection loops let the agents check and revise their own work.</p></div>
+          <div><h4>Retrieval and integration</h4><p>I added retrieval-augmented generation (RAG) with ChromaDB and used the Model Context Protocol (MCP) to give the agents interoperable access to pricing tools.</p></div>
+          <div><h4>Reliability and evaluation</h4><p>Input and output guardrails wrap the system to keep its behavior predictable and safe. I evaluated product matching against manually verified listings, and accuracy improved by 13.9 percentage points, from 82.6% to 96.5%.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Causal impact of advertising -->
+    <article class="proj feature f2" id="proj-ads">
+      <div class="cols">
+        <div class="f2-head">
+          <p class="proj-meta">Causal Analytics, University of Rochester. Team of four.</p>
+          <h3>Measuring the Causal Impact of Digital Advertising</h3>
+        </div>
+        <div class="f2-lede">
+          <p class="sum">Customers who see an advertisement may already be more likely to visit a website. This makes it difficult to determine how much of their behavior can actually be attributed to advertising.</p>
+          <p class="sum">Using a randomized experiment involving 2.1 million users, I compared six estimation methods to investigate how selection bias affects advertising effectiveness estimates and how closely observational methods can approximate experimental results.</p>
+          <p class="res">A conventional comparison overstated the impact of advertising on website visits by approximately <b>72%</b>. The estimated causal effect was <b>21.8</b> percentage points, closely matching the <b>21.5</b>-point estimate obtained from the full dataset of 14 million users.</p>
+          <p class="tools">Instrumental variables, propensity scores, Python, statsmodels</p>
+        </div>
+        <figure class="fig f2-fig">
+          <div class="fig-scroll" tabindex="0" role="region" aria-label="Estimates chart, scrollable">
+          <img src="images/ad-estimates.png" width="1600" height="524" alt="Dot-and-whisker chart of seven estimates of advertising's effect on website visits and on conversion, in percentage points. Conventional comparisons are highest, regression, inverse-probability weighting and propensity-score stratification fall in between, and the instrumental-variable estimate adjusted for the 12 user characteristics is lowest, at about 21.8 for visits and 2.6 for conversion.">
+          </div>
+          <figcaption>Estimated effect of advertising on visits (left) and conversion (right), in percentage points, for each method. Bars are 95% confidence intervals and the dashed line marks the adjusted instrumental-variable estimate. Figure from the project notebook. For an interactive version, see <a href="#work">Featured research</a>.</figcaption>
+        </figure>
+        <div class="f2-side">
+          <figure class="fig">
+            <a href="images/ad-overlap.png" target="_blank" rel="noopener"><img src="images/ad-overlap.png" width="1380" height="580" alt="Histogram of the estimated propensity of exposure for exposed and unexposed users. Unexposed users are concentrated near zero, while exposed users are spread across the range."></a>
+            <figcaption>Overlap check from the project notebook: estimated probability of exposure for exposed and unexposed users. The groups overlap, but unexposed users are concentrated near zero. Select the figure to view it larger.</figcaption>
+          </figure>
+          <p class="plinks"><a class="gh-proj" data-path="ad-impact-causal-inference" href="#" hidden>View Project on GitHub</a></p>
+        </div>
+        <dl class="f2-table">
+          <div><dt>Research Question</dt><dd>How accurately can observational methods estimate the incremental impact of advertising when randomized experiments are unavailable?</dd></div>
+          <div><dt>Dataset</dt><dd>The Criteo Uplift dataset contains nearly 14 million users, 12 anonymized characteristics, randomized treatment assignments, actual ad exposure and subsequent website visits and purchases. Our analysis used a random 15% sample.</dd></div>
+          <div><dt>Methodology</dt><dd>We compared regression adjustment, inverse probability weighting and propensity score stratification against an instrumental variables approach that used randomized assignment to account for differences in actual ad exposure. A balance check found small differences between the groups in the 12 characteristics (the largest standardized difference was 0.049), so the models control for them.</dd></div>
+          <div><dt>Key Findings</dt><dd>The adjusted instrumental variables estimates indicated increases of 21.8 percentage points in website visits and 2.6 percentage points in purchases among users whose exposure depended on assignment. Conventional comparisons overstated these effects by approximately 72% and 87%, respectively.</dd></div>
+          <div><dt>Limitations</dt><dd>The anonymized variables limited interpretation of individual customer characteristics. The estimates also depend on the instrumental variable assumptions and cover a two-week observation period.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- 3. Consumer preferences -->
+    <article class="proj feature f3" id="proj-conjoint">
+      <div class="cols">
+        <div class="f3-chart">
+        <figure class="wtp" aria-labelledby="wtp-title">
+          <h4 id="wtp-title">What respondents would pay for each change</h4>
+          <p class="wtp-sub">Willingness to pay in rupees (PKR), compared with the baseline option in each group</p>
+          <div class="wtp-grp">Main dish, compared with dahi bhallay</div>
+          <ul>
+            <li class="pos ns"><span class="wl">Fruit chaat</span><span class="wtp-track"><i class="stem" style="left:62.5%;width:17.92%"></i><i class="dot" style="left:80.42%"></i></span><span class="wv">+43<span class="sr"> (not statistically significant)</span></span></li>
+            <li class="pos ns"><span class="wl">Papri chaat</span><span class="wtp-track"><i class="stem" style="left:62.5%;width:15.37%"></i><i class="dot" style="left:77.87%"></i></span><span class="wv">+37<span class="sr"> (not statistically significant)</span></span></li>
+          </ul>
+          <div class="wtp-grp">Fried item, compared with pakora</div>
+          <ul>
+            <li class="pos"><span class="wl">Samosa</span><span class="wtp-track"><i class="stem" style="left:62.5%;width:25.92%"></i><i class="dot" style="left:88.42%"></i></span><span class="wv">+62</span></li>
+            <li class="pos"><span class="wl">Samosa and pakora</span><span class="wtp-track"><i class="stem" style="left:62.5%;width:30.12%"></i><i class="dot" style="left:92.62%"></i></span><span class="wv">+72</span></li>
+          </ul>
+          <div class="wtp-grp">Drink, compared with fresh juice</div>
+          <ul>
+            <li class="neg"><span class="wl">Milkshake</span><span class="wtp-track"><i class="stem" style="left:37.23%;width:25.27%"></i><i class="dot" style="left:37.23%"></i></span><span class="wv">&minus;61</span></li>
+            <li class="neg"><span class="wl">Soft drink</span><span class="wtp-track"><i class="stem" style="left:8.55%;width:53.95%"></i><i class="dot" style="left:8.55%"></i></span><span class="wv">&minus;129</span></li>
+          </ul>
+          <div class="wtp-grp">Number of dates, per step up from 1 to 2 to 4 dates</div>
+          <ul>
+            <li class="pos ns"><span class="wl">Each step up</span><span class="wtp-track"><i class="dot" style="left:63.46%"></i></span><span class="wv">+2<span class="sr"> (not statistically significant)</span></span></li>
+          </ul>
+          <div class="wtp-axis" aria-hidden="true"><span style="left:20.83%">&minus;100</span><span style="left:41.67%">&minus;50</span><span style="left:62.5%">0</span><span style="left:83.33%">+50</span></div>
+          <figcaption class="wtp-key">Each value is a model coefficient divided by the price coefficient. Solid markers are statistically significant at the 5% level; hollow markers are not.</figcaption>
+        </figure>
+
+          <details class="exhibit">
+            <summary>View the R model output</summary>
+            <figure class="fig">
+              <img src="images/conjoint-model-output.png" width="1000" height="732" alt="R console output of the multinomial logit model: coefficients for main dish, fried item, drink, dates and price, with price and soft drink strongly significant.">
+              <figcaption>Output of the first multinomial logit model (without position constants), from the project report.</figcaption>
+            </figure>
+          </details>
+        </div>
+
+        <div class="f3-text">
+          <p class="proj-meta">Marketing Models, LUMS. Group project.</p>
+          <h3>Understanding Consumer Preferences and Willingness to Pay</h3>
+          <p class="sum">When customers choose a meal bundle, how much are they willing to pay for a preferred dish, a different drink or an additional item?</p>
+          <p class="sum">We designed a choice-based conjoint study around iftar platters to understand how consumers balance product preferences against price. Using 660 recorded choices across five attributes, I estimated multinomial logit models in R to quantify these trade-offs and calculate willingness to pay.</p>
+          <p class="res">Price emerged as the strongest influence on consumer choice. Respondents were willing to pay approximately PKR <b>129</b> more for fresh juice than for a soft drink. We found no statistically significant evidence that the position of an option influenced selection.</p>
+          <p class="tools">Multinomial logit, willingness to pay, R, dplyr and mlogit</p>
+          <p class="plinks"><a class="gh-proj" data-path="conjoint-iftar-platter" href="#" hidden>View Project on GitHub</a></p>
+        </div>
+
+        <div class="f3-notes">
+          <p><b>Research Question.</b> Which dish, fried item, drink, number of dates and price make people choose one platter over another?</p>
+          <p><b>Dataset.</b> A Sawtooth survey with options chosen through focus groups. Each respondent answered 12 questions, and each question showed 3 platters.</p>
+          <p><b>Methodology.</b> Multinomial logit models in R, with and without alternative-specific constants to test whether the position of a platter changed choices. Coefficients were divided by the price coefficient to express willingness to pay in rupees.</p>
+          <p><b>Key Findings.</b> Neither position constant was significant at the 5% level. Samosa was preferred to pakora, and fresh juice to a soft drink by about PKR 129. The main dish and the number of dates did not significantly change choices.</p>
+          <p><b>Limitations.</b> Because the survey primarily captured student preferences, the findings may not generalize to the wider market. A mixed logit model could further explore how preferences differ across individual consumers.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- More projects -->
+    <h3 class="more-title">More projects</h3>
+    <div class="more-list">
+      <details class="more">
+        <summary><span class="t">Luxury Consumption and Purchase Intentions After COVID-19</span><span class="c">Research Experience. Research contributor to a study led by Talalah Khan, LUMS</span></summary>
+        <div class="more-body">
+          <p class="sum">How did the pandemic influence the way consumers thought about luxury purchases? This study examined whether consumers were more inclined toward understated luxury or increased discretionary spending following pandemic restrictions.</p>
+          <p class="sum">As a research contributor, I reviewed existing literature and supported the statistical analysis of 291 survey responses using SPSS, examining how perceived pandemic severity, cultural values and demographic characteristics related to purchase intentions.</p>
+          <p class="res">Respondents expressed significantly stronger intentions to purchase luxury goods in stores than online, with average scores of <b>4.33</b> and <b>3.80</b>, respectively. Higher perceived pandemic severity was also associated with a greater preference for understated luxury.</p>
+          <p class="tools">SPSS, t-tests, regression, MANOVA</p>
+          <dl class="case">
+            <div><dt>Research Question</dt><dd>Do consumers intend to buy silent luxury or to engage in revenge consumption after COVID-19, and does this depend on ethnicity, culture or gender?</dd></div>
+            <div><dt>Dataset</dt><dd>An online survey of U.S. adults who had made a luxury purchase of $200 or more in the previous two years. 477 people started the survey, and 291 usable responses remained.</dd></div>
+            <div><dt>Key Findings</dt><dd>The more severe people judged COVID-19 to be, the more they intended to buy silent luxury. Severity was not linked to revenge luxury. People high in power distance and masculinity showed higher revenge luxury intent.</dd></div>
+            <div><dt>Limitations</dt><dd>The sample was young and drawn by convenience, the survey measured stated intentions rather than purchases, and the results show associations rather than causes.</dd></div>
+          </dl>
+          <p class="plinks"><a class="gh-proj" data-path="luxury-consumption-study" href="#" hidden>View Project on GitHub</a></p>
+        </div>
+      </details>
+
+      <details class="more">
+        <summary><span class="t">Understanding Fan Reactions to the Pakistan Super League Final</span><span class="c">Business Data Management, LUMS. Group project.</span></summary>
+        <div class="more-body">
+          <p class="sum">Following Lahore Qalandars&rsquo; victory in the Pakistan Super League final, our team examined how fans reacted on Twitter during a roughly 30-minute window after the match.</p>
+          <p class="sum">We repaired a corrupted dataset of about 60,000 rows, analyzed sentiment across 18,087 tweets and developed classification models to investigate patterns in audience reactions and engagement.</p>
+          <p class="res">Approximately <b>41%</b> of tweets were classified as positive, 56% as neutral and 3% as negative. Logistic regression reproduced the automated sentiment labels with <b>96.7%</b> accuracy.</p>
+          <p class="tools">Python, pandas and regex, TextBlob, scikit-learn, MySQL, Power BI</p>
+          <dl class="case">
+            <div><dt>Research Question</dt><dd>How did fans react on Twitter right after the final, and how well can a simple model reproduce automated sentiment labels?</dd></div>
+            <div><dt>Dataset</dt><dd>A 170 MB Twitter export with 60,000 rows and 905 columns, in which blank rows and commas inside tweets had fragmented the file. After repair, 19,076 tweets and 24 fields remained, and 18,087 tweets were scored and modeled.</dd></div>
+            <div><dt>Methodology</dt><dd>We repaired the file with pandas and regex, scored each tweet with TextBlob polarity, and explored location, engagement and word clouds in MySQL, Power BI and Python. A bag of words with 10,020 terms fed KNN and logistic regression models, which we tested on a held-out 20% of the tweets.</dd></div>
+            <div><dt>Key Findings</dt><dd>7,368 tweets were positive, 10,183 neutral and 536 negative. Logistic regression reached 96.7% accuracy and KNN 90.4%. Users in Lahore sent about 15 tweets for every one from Multan, and about 78% of tweets came from Android devices.</dd></div>
+            <div><dt>Limitations</dt><dd>The sentiment labels were generated using TextBlob, which has limited support for Urdu and Roman Urdu. This likely contributed to the high proportion of neutral classifications. The models also struggled to identify negative sentiment consistently because negative tweets represented only a small share of the dataset, and the data covers a single short window after a win.</dd></div>
+          </dl>
+          <p class="plinks"><a class="gh-proj" data-path="social-media-sentiment-analysis" href="#" hidden>View Project on GitHub</a></p>
+        </div>
+      </details>
+
+      <details class="more">
+        <summary><span class="t">Evaluating Expansion Strategies Under Uncertainty</span><span class="c">Decision Analysis, LUMS. Group project.</span></summary>
+        <div class="more-body">
+          <p class="sum">Honda Ring Road, an automotive dealership in Lahore, was evaluating how to allocate PKR 700 million in available funds. Management was considering expanding its existing facility, purchasing or leasing a new showroom, or retaining the funds as a financial investment.</p>
+          <p class="sum">Our team developed a decision model using Palisade @RISK to compare these alternatives under uncertainty. We conducted 1,000 Monte Carlo simulations and sensitivity analyses to examine how changes in rental costs could influence the investment decision.</p>
+          <p class="res">Leasing required the lowest initial expenditure among the expansion options. In 90% of simulations, projected annual rent fell between PKR <b>6.14 million</b> and PKR <b>6.26 million</b>.</p>
+          <p class="tools">Monte Carlo simulation, decision trees, Palisade @RISK, Excel</p>
+          <dl class="case">
+            <div><dt>Research Question</dt><dd>Where should a one-year-old dealership put PKR 700 million: expand at its current site, buy or rent a new showroom, or keep the money in a bank?</dd></div>
+            <div><dt>Dataset</dt><dd>Costs came from the owner for the current site, averaged property and rent listings for the new location, and a standard savings rate of about 6%.</dd></div>
+            <div><dt>Methodology</dt><dd>An influence diagram and decision tree compared expected costs. A 1,000-iteration Monte Carlo simulation drew the yearly rent increase from a triangular distribution of 2%, 3% and 5%, and sensitivity analysis varied each rent input by 25% in either direction.</dd></div>
+            <div><dt>Key Findings</dt><dd>The ranking of the options did not change anywhere in the tested range.</dd></div>
+            <div><dt>Limitations</dt><dd>The analysis focused on initial expenditure and rental uncertainty. A longer-term investment assessment would also need to account for projected revenues, property appreciation, operating expenses and the time value of money. Comparing one year of rent with the purchase price of a property cannot establish which option is financially superior over the long term.</dd></div>
+          </dl>
+          <p class="plinks"><a class="gh-proj" data-path="investment-risk-monte-carlo" href="#" hidden>View Project on GitHub</a></p>
+        </div>
+      </details>
+
+      <details class="more">
+        <summary><span class="t">Workforce Planning and Cost Optimization</span><span class="c">Introduction to Management Science, LUMS. Group project.</span></summary>
+        <div class="more-body">
+          <p class="sum">A printing company needed to maintain daily staffing coverage across seven operational roles while controlling labor costs and ensuring that every employee received a weekly day off.</p>
+          <p class="sum">Our team developed integer programming models in Excel Solver to determine the minimum staffing requirements for each role, accounting for daily coverage constraints, compensation and the ability of certain employees to substitute across roles.</p>
+          <p class="res">The proposed staffing plan required <b>23 employees</b> across seven roles, with an estimated monthly payroll of <b>PKR 485,500</b>.</p>
+          <p class="tools">Excel Solver, linear programming, integer programming</p>
+          <dl class="case">
+            <div><dt>Research Question</dt><dd>What is the minimum-cost crew that keeps every role covered every day of the week while each worker gets one day off?</dd></div>
+            <div><dt>Dataset</dt><dd>The owner of a small printing company shared roles, pay and the minimum number of workers needed on duty for each job.</dd></div>
+            <div><dt>Methodology</dt><dd>We formulated the scheduling problem using integer decision variables representing the number of employees assigned each weekly day off. The objective was to minimize total payroll while satisfying minimum daily staffing requirements.</dd></div>
+            <div><dt>Key Findings</dt><dd>Four machine operators, five ink workers, five paper workers, two each in procurement, security and as helpers, and three foremen, for 23 employees in total.</dd></div>
+            <div><dt>Limitations</dt><dd>Roles were solved one at a time. The plan is sized for minimum coverage, with no allowance for sick days, leave or unusually busy days.</dd></div>
+          </dl>
+          <p class="plinks"><a class="gh-proj" data-path="staffing-optimization" href="#" hidden>View Project on GitHub</a></p>
+        </div>
+      </details>
+
+      <details class="more">
+        <summary><span class="t">Optimizing Delivery Routes for Nishat Linen</span><span class="c">Supply Chain Management, LUMS. Group project.</span></summary>
+        <div class="more-body">
+          <p class="sum">Nishat Linen distributes inventory from a central warehouse to 11 retail branches across Karachi using three delivery trucks. Our objective was to determine how orders should be allocated across vehicles and how delivery stops should be sequenced to minimize travel distance.</p>
+          <p class="sum">We applied the savings matrix method to group deliveries within vehicle capacity constraints and compared four routing algorithms to identify the most efficient delivery sequence.</p>
+          <p class="res">Farthest insertion produced the shortest combined route among the four methods tested, reducing estimated travel distance by approximately <b>2%</b> compared with nearest neighbor while keeping vehicle capacity utilization between 96% and 97%.</p>
+          <p class="tools">Savings matrix, vehicle routing, route heuristics, Excel</p>
+          <dl class="case">
+            <div><dt>Research Question</dt><dd>Which branches should share a truck, and in what order should each truck stop, to keep total travel distance low?</dd></div>
+            <div><dt>Dataset</dt><dd>Coordinates for the warehouse and 11 branches from Google Maps, and each branch&rsquo;s order size in kilograms.</dd></div>
+            <div><dt>Methodology</dt><dd>We built a distance matrix and a savings matrix, which shows how much distance two branches save by sharing a trip. Branch pairs were merged from the largest saving downward while each truck stayed under 1,100 kg. We then sequenced the stops with farthest insertion, nearest insertion, nearest neighbor and sweep.</dd></div>
+            <div><dt>Key Findings</dt><dd>Truck 1 serves branches 4, 6, 7, 8 and 9, truck 2 serves 1, 2 and 3, and truck 3 serves 5, 10 and 11. Compared with farthest insertion, nearest insertion was about 0.3% longer, sweep about 2.0% longer and nearest neighbor about 2.3% longer. Distances were computed from map coordinates, so these comparisons are relative rather than in kilometers.</dd></div>
+            <div><dt>Limitations</dt><dd>Straight-line distances ignore roads and traffic. Grouping and sequencing are heuristics, so the plan is not proven optimal. Truck loads sit close to capacity, so growth in orders would require another vehicle.</dd></div>
+          </dl>
+          <p class="plinks"><a class="gh-proj" data-path="supply-chain-routing" href="#" hidden>View Project on GitHub</a></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="block about" id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <h2 id="h-about">About</h2>
+    <div class="cols">
+      <div class="about-main">
+        <p>I started my career in FMCG sales in Pakistan, working with retailers, distributors and commercial teams at Coca-Cola, Reckitt and Shan Foods. My responsibilities ranged from managing key accounts and planning promotions to forecasting demand and overseeing product distribution.</p>
+        <p>Over time, I became increasingly interested in the questions behind those decisions. Did a promotion actually generate additional sales? How much were customers willing to pay for a different product configuration? Could we anticipate changes in demand before they appeared in our sales reports?</p>
+        <p>That curiosity led me to pursue a master&rsquo;s in Business Analytics with a specialization in AI at the Simon Business School, University of Rochester. Today, I&rsquo;m developing the statistical and technical skills to investigate these questions more rigorously, while building AI applications that address challenges I encountered during my professional career.</p>
+        <p>I&rsquo;m particularly interested in consumer behavior, pricing, causal inference and the practical applications of AI in business.</p>
+        <div class="skills">
+          <h3>Skills</h3>
+          <dl>
+          <div><dt>Programming and statistical software</dt><dd>Python, R, SQL (MySQL), SPSS, Palisade @RISK</dd></div>
+          <div><dt>Research and statistical methods</dt><dd>Causal inference, hypothesis testing, experimental design, regression analysis, conjoint analysis, Monte Carlo simulation, linear programming, route optimization</dd></div>
+          <div><dt>AI and machine learning</dt><dd>LangGraph, RAG, ChromaDB, MCP, LLM-based agents, scikit-learn, text sentiment analysis</dd></div>
+          <div><dt>Visualization and reporting</dt><dd>Power BI, Tableau, advanced Excel, Excel Solver</dd></div>
+          <div><dt>Certification</dt><dd>Google Analytics Certification</dd></div>
+          </dl>
+        </div>
+      </div>
+      <aside class="about-side" aria-label="Education, location and research interests">
+        <div>
+          <h3>Based in</h3>
+          <p>Rochester, New York</p>
+        </div>
+        <div class="edu-wrap">
+          <h3>Education</h3>
+          <div class="edu">
+            <p>MS in Business Analytics, AI Specialization Track</p>
+            <p class="muted">Simon Business School, University of Rochester. Aug 2026 to Dec 2027. Coursework: Statistics with Python, Programming with Python, Causal Analytics, Agentic AI, Deep Learning.</p>
+          </div>
+          <div class="edu">
+            <p>BS in Management Science, with Honors</p>
+            <p class="muted">Lahore University of Management Sciences. Aug 2019 to Jun 2023. Coursework: Research Methods in Business, Marketing Models, Decision Analysis, Business Data Management, Operations Management.</p>
+          </div>
+        </div>
+        <div class="interests edu-wrap">
+          <h3>Research interests</h3>
+          <div>
+            <h4>Causal inference and experimentation</h4>
+            <p>I study how experiments and statistical methods can help businesses distinguish the impact of their decisions from changes that would have occurred anyway.</p>
+          </div>
+          <div>
+            <h4>Consumer behavior and pricing</h4>
+            <p>I&rsquo;m interested in how customers evaluate alternatives, respond to price changes and decide which product features are worth paying for.</p>
+          </div>
+          <div>
+            <h4>Applied AI</h4>
+            <p>I build AI applications that automate research, retrieve information and help businesses make sense of unstructured market data.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="block experience" id="experience" aria-labelledby="h-exp">
+  <div class="wrap">
+    <h2 id="h-exp">Experience</h2>
+
+    <div class="exp-group">
+      <h3>Professional experience</h3>
+      <div class="role">
+        <p class="when">Oct 2025 to Jun 2026</p>
+        <div class="role-body">
+          <h4>Assistant Key Account Manager</h4>
+          <p class="org">Shan Foods</p>
+          <p>I managed commercial planning for Pakistan&rsquo;s largest modern trade customer, Imtiaz, along with Carrefour and Metro, across a $42 million annual portfolio. Working closely with the Supply Chain, Trade Activation and Trade Marketing teams, I analyzed sell-in and sell-out data to find growth opportunities, improve forecasts and plan brand- and variant-specific promotions.</p>
+          <p>One initiative compared sales under price discounts and product bundles, then expanded the better-performing bundles across recipe mixes and convenience foods, contributing to 40% growth in sales value and 22% in volume. I also led a frontline team of 50+ brand ambassadors, merchandisers and order bookers responsible for displays, product availability and in-store execution.</p>
+        </div>
+      </div>
+      <div class="role">
+        <p class="when">Apr 2024 to Oct 2025</p>
+        <div class="role-body">
+          <h4>Key Account Executive</h4>
+          <p class="org">Reckitt Benckiser</p>
+          <p>I led a PKR 500M+ local modern trade portfolio across eight categories, including personal wash, surface care, pest control and pharma, and consistently delivered commercial targets. I led the FY&rsquo;25 joint business planning negotiations covering trade investment, quarterly sales targets, primary share of shelf and execution KPIs.</p>
+          <p>A major part of the role was matching inventory to expected demand. I worked with the distribution team on inventory, credit, payment recovery and supply planning, and aligned distributor stock with two to two and a half weeks of expected demand, which improved forecast accuracy to over 90%. I also built growth plans for priority and seasonal categories with the Trade Marketing and Channel teams.</p>
+        </div>
+      </div>
+      <div class="role">
+        <p class="when">Oct 2023 to Apr 2024</p>
+        <div class="role-body">
+          <h4>Management Trainee</h4>
+          <p class="org">Coca-Cola Beverages</p>
+          <p>I led distribution performance, sales execution and outlet expansion across about 600 retail and on-premise outlets. Working directly with retailers and distribution teams gave me firsthand exposure to how commercial decisions translate into everyday operations.</p>
+          <p>I improved in-store execution standards through cooler compliance and visibility, led the pilot rollout and adoption of CCI Next to move order-taking from traditional to digital, and redesigned pre-sell and spot-sell routes to improve market coverage.</p>
+        </div>
+      </div>
+      <div class="role">
+        <p class="when">Jun 2023 to Sep 2023</p>
+        <div class="role-body">
+          <h4>Growth Associate</h4>
+          <p class="org">Dastgyr Technologies</p>
+          <p>At Dastgyr, I worked on customer retention and purchasing behavior for a B2B e-commerce platform. Using SQL dashboards and MoEngage, I analyzed customer lifecycle metrics and worked with the BizOps team on reporting infrastructure.</p>
+          <p>I ran A/B tests of targeted promotions to win back hard- and soft-churned users and refine promotion strategy, contributing to a 25% increase in average order value.</p>
+        </div>
+      </div>
+      <div class="role">
+        <p class="when">Jul 2022 to Sep 2022</p>
+        <div class="role-body">
+          <h4>Sales Intern</h4>
+          <p class="org">Procter &amp; Gamble</p>
+          <p>During my internship at P&amp;G, I spent over 100 hours on field research across three major sales channels, analyzing route-to-market execution and benchmarking how competitors distributed and displayed their products.</p>
+          <p>I diagnosed dispatch bottlenecks, revamped the supply officer compensation model, and recommended digital, operational and resource-allocation changes to improve channel performance and reduce total costs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-group">
+      <h3>Leadership</h3>
+      <div class="role">
+        <p class="when">Aug 2026 to present</p>
+        <div class="role-body">
+          <h4>Consultant</h4>
+          <p class="org">Simon Vision Consulting, University of Rochester</p>
+          <p>I work with client leadership to assess the organization&rsquo;s readiness to adopt AI. Our work involves evaluating potential AI use cases and developing a framework that helps management prioritize investments.</p>
+        </div>
+      </div>
+      <div class="role">
+        <p class="when">Aug 2026 to present</p>
+        <div class="role-body">
+          <h4>VC Analyst, Deal Sourcing</h4>
+          <p class="org">Simon Venture Fund, University of Rochester</p>
+          <p>I research early-stage companies and emerging markets and reach out to founders to source potential deals. I turn my findings into investment briefs that support the fund&rsquo;s screening and due diligence.</p>
+        </div>
+      </div>
+      <div class="role">
+        <p class="when">Jun 2021 to Jan 2022</p>
+        <div class="role-body">
+          <h4>National Communications Manager and Sales Director</h4>
+          <p class="org">AIESEC in LUMS</p>
+          <p>I led national communications and sales initiatives supporting international internship opportunities, built four sales performance trackers and secured the chapter&rsquo;s first participant placement in its international internship program. I also led a global event bringing together 100+ chapters across 20+ countries, which secured three new partnerships.</p>
+        </div>
+      </div>
+      <div class="role">
+        <p class="when">Aug 2020 to Jul 2021</p>
+        <div class="role-body">
+          <h4>Marketing Director</h4>
+          <p class="org">LEAF Society, LUMS</p>
+          <p>I led a 12-member team responsible for marketing and digital outreach. Together, we delivered three awareness campaigns, established four partnerships and grew our combined audience by more than 8,000 followers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block contact" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <h2 id="h-contact">Let&rsquo;s connect</h2>
+    <div class="cols">
+      <div class="contact-text">
+        <p>I&rsquo;m currently exploring research and professional opportunities in business analytics, consumer insights, strategy and applied AI. If you&rsquo;re working on something related or would simply like to exchange ideas, I&rsquo;d be happy to hear from you.</p>
+      </div>
+      <ul class="contact-links">
+        <li><a class="mail" href="mailto:mabbasi2@simon.rochester.edu"><small>Email</small>mabbasi2@simon.rochester.edu</a></li>
+        <li><a href="https://linkedin.com/in/mahnoorabbasi"><small>LinkedIn</small>linkedin.com/in/mahnoorabbasi</a></li>
+        <li class="gh-profile" hidden><a class="gh-profile-link" href="https://github.com/"><small>GitHub</small><span class="gh-name"></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Mahnoor Abbasi, Rochester, New York</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+/* Set your GitHub username here to turn on every GitHub link on this page. */
+var CONFIG = { github: "MahnoorA", repo: "Projects" };
+
+(function () {
+  /* mobile menu */
+  var btn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("site-nav");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  }
+  btn.addEventListener("click", function () { setMenu(btn.getAttribute("aria-expanded") !== "true"); });
+  nav.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
+  /* ladder chart: every value is from the Criteo uplift experiment, 2.1M-user sample */
+  var SETS = {
+    visits: {
+      title: "How much does advertising increase website visits?",
+      sub: "How much of the increase in website visits can actually be attributed to advertising? I compared six estimation methods using data from a randomized experiment involving 2.1 million users.",
+      max: 47, ref: 21.79,
+      rows: [
+        ["Conventional comparison, viewers vs. controls", 37.42, "naive"],
+        ["Propensity-score strata", 28.91, "obs"],
+        ["Regression on 12 user traits", 25.51, "obs"],
+        ["Inverse-probability weighting", 24.94, "obs"],
+        ["Random assignment as instrument", 21.79, "iv"],
+        ["Same estimate on all 14M users", 21.5, "check"]
+      ],
+      noun: "visits"
+    },
+    conversions: {
+      title: "How much does advertising increase purchase probability?",
+      sub: "How much of the increase in purchases can actually be attributed to advertising? I compared five estimation methods on the same experiment of 2.1 million users.",
+      max: 6.2, ref: 2.638,
+      rows: [
+        ["Conventional comparison, viewers vs. controls", 4.942, "naive"],
+        ["Propensity-score strata", 4.573, "obs"],
+        ["Inverse-probability weighting", 4.026, "obs"],
+        ["Regression on 12 user traits", 3.524, "obs"],
+        ["Random assignment as instrument", 2.638, "iv"]
+      ],
+      noun: "purchase probability"
+    }
+  };
+  var ladder = document.getElementById("ladder");
+  var take = document.getElementById("takeaway");
+  var title = document.getElementById("chart-title");
+  var sub = document.getElementById("chart-sub");
+  var tabs = document.querySelectorAll(".seg button");
+
+  function pct(a, b) { return Math.round((a / b - 1) * 100); }
+  function draw(key) {
+    var s = SETS[key], html = "", obs = [], naive = 0;
+    var ref = (s.ref / s.max * 100).toFixed(2) + "%";
+    s.rows.forEach(function (r) {
+      var v = r[1], kind = r[2];
+      if (kind === "obs") obs.push(v);
+      if (kind === "naive") naive = v;
+      var base = Math.min(v, s.ref), over = Math.max(v - s.ref, 0);
+      html += '<li class="rung k-' + kind + '"><div class="lab">' + r[0] + '</div>' +
+        '<div class="track" style="--w:' + (v / s.max * 100).toFixed(1) + '%;--ref:' + ref + '">' +
+        '<div class="bar-fill"><i style="flex:' + base.toFixed(3) + '"></i>' +
+        (over > 0 ? '<i class="over" style="flex:' + over.toFixed(3) + '"></i>' : '') +
+        '</div><span class="val">+' + v.toFixed(1) + '</span></div></li>';
+    });
+    ladder.innerHTML = html;
+    title.textContent = s.title;
+    sub.textContent = s.sub;
+    var lo = Math.min.apply(null, obs), hi = Math.max.apply(null, obs);
+    take.textContent = "The conventional comparison overstates the increase in " + s.noun + " by " + pct(naive, s.ref) +
+      "%. Methods that adjust for observed user characteristics still overstate it by " + pct(lo, s.ref) + "% to " + pct(hi, s.ref) + "%.";
+    tabs.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === key)); });
+  }
+  tabs.forEach(function (b) { b.addEventListener("click", function () { draw(b.dataset.set); }); });
+  draw("visits");
+
+  /* github links appear once CONFIG.github is set */
+  if (CONFIG.github) {
+    var base = "https://github.com/" + CONFIG.github;
+    document.querySelectorAll(".gh-profile").forEach(function (a) {
+      a.hidden = false;
+      if (a.tagName === "A") a.href = base;
+    });
+    var link = document.querySelector(".gh-profile-link");
+    if (link) { link.href = base; link.querySelector(".gh-name").textContent = "github.com/" + CONFIG.github; }
+    document.querySelectorAll(".gh-proj").forEach(function (a) {
+      a.href = base + "/" + CONFIG.repo + "/tree/main/" + a.dataset.path; a.hidden = false;
+    });
+  }
+})();
+</script>
+</body>
+</html>
