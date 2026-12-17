@@ -8,10 +8,9 @@ A single-page portfolio site. No build step and no dependencies, so you can host
 - `fonts/`: Newsreader and DM Sans, self-hosted (open-source licenses included)
 - `images/`: your portrait and figures taken from your own project reports
 
-## Replace the placeholders
+## Replace the portrait
 
 - **Portrait:** replace `images/portrait.jpg` with your own photo, keeping the file name. A 4:5 portrait at 900 px wide or more looks sharpest. The supplied photo is 436 x 545 px.
-- **Price intelligence screenshot:** save a screenshot of the app as `images/price-intelligence-app.png`. The dashed placeholder on the page disappears on its own once the file exists.
 
 ## Put it online with GitHub Pages
 

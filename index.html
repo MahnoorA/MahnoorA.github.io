@@ -137,8 +137,8 @@ section[id], div[id] { scroll-margin-top: 4rem; }
 /* feature 1: price intelligence (text left, evidence right, 2x2 notes below) */
 .f1 .cols { row-gap: 2rem; align-items: start; }
 .f1-text { grid-column: 1 / span 5; }
-.f1-evidence { grid-column: 7 / span 6; display: grid; gap: 1.5rem; }
-.acc { border-top: 1px solid var(--line); padding-top: 1rem; }
+.f1-evidence { grid-column: 7 / span 6; }
+.acc { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 .acc h4 { font-family: var(--sans); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.75rem; letter-spacing: 0; }
 .acc-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 3.5rem; gap: 0.75rem; align-items: center; font-size: 0.9rem; padding-block: 0.25rem; }
 .acc-bar { height: 0.9rem; background: rgba(38, 37, 34, 0.06); }
@@ -289,6 +289,7 @@ details.more > summary:hover .t { color: var(--plum); }
   .rung { grid-template-columns: minmax(0, 1fr); }
   .portrait { max-width: 15rem; }
   .fig-scroll img { min-width: 42rem; }
+  .fig-scroll.narrow img { min-width: 30rem; }
   .f1-notes { grid-template-columns: minmax(0, 1fr); }
   .f2-table > div, .case > div, .skills dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
   .role { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
@@ -392,24 +393,22 @@ details.more > summary:hover .t { color: var(--plum); }
           <p class="sum">Comparing prices across retailers becomes surprisingly difficult when identical products are listed under different names, package sizes and units of measurement.</p>
           <p class="sum">Drawing on my experience in FMCG, I built and deployed a multi-agent AI system that retrieves product listings across six U.S. retailers, identifies equivalent products and standardizes prices for meaningful comparisons.</p>
           <p class="res">Product matching accuracy improved from <b>82.6%</b> to <b>96.5%</b> when evaluated against manually verified listings.</p>
-          <p class="tools">LangGraph, ReAct agents, RAG with ChromaDB, MCP, SerpAPI, Python</p>
-          <p class="plinks"><a class="gh-proj" data-path="multi-agent-price-intelligence" href="#" hidden>View Project on GitHub</a></p>
-        </div>
-        <div class="f1-evidence">
-          <!--
-            SCREENSHOT PLACEHOLDER: save a screenshot of the price intelligence app as
-            images/price-intelligence-app.png and it will replace this block automatically.
-          -->
-          <figure class="fig">
-            <img class="shot" src="images/price-intelligence-app.png" alt="Screenshot of the price intelligence application" onerror="this.parentNode.classList.add('missing')" style="mix-blend-mode:normal;object-fit:cover">
-            <div class="ph shot" role="img" aria-label="Screenshot placeholder">Placeholder: add a screenshot of the price intelligence app as images/price-intelligence-app.png</div>
-          </figure>
           <div class="acc">
             <h4>Product matching accuracy</h4>
             <div class="acc-row"><span>Initial version</span><div class="acc-bar"><i style="--w:82.6%"></i></div><span>82.6%</span></div>
             <div class="acc-row final"><span>Final version</span><div class="acc-bar"><i style="--w:96.5%"></i></div><span>96.5%</span></div>
             <p class="acc-note">Evaluated against manually verified listings. An improvement of 13.9 percentage points.</p>
           </div>
+          <p class="tools">LangGraph, ReAct agents, RAG with ChromaDB, MCP, SerpAPI, Python</p>
+          <p class="plinks"><a class="gh-proj" data-path="multi-agent-price-intelligence" href="#" hidden>View Project on GitHub</a></p>
+        </div>
+        <div class="f1-evidence">
+          <figure class="fig">
+            <div class="fig-scroll narrow" tabindex="0" role="region" aria-label="System flowchart, scrollable">
+            <img src="images/price-pipeline.png" width="595" height="867" alt="Flowchart of the price intelligence system in nine steps. A safety check sends off-topic or unsafe requests to a polite refusal. Otherwise the system understands the request, searches six retailers, reads every listing, checks whether listings are the same product, and takes a second look at unclear ones, searching again with better words if nothing matched. It then calculates and ranks prices, writes a short summary, fact-checks every price, rewriting the summary if a price is wrong, and shows the answer. Steps are marked as AI, plain code or live data.">
+            </div>
+            <figcaption>How the system answers a question. AI handles the safety check, understanding the request, unclear matches and the written summary. Plain code reads listings, matches products, calculates prices and fact-checks the summary. From the project.</figcaption>
+          </figure>
         </div>
         <div class="f1-notes">
           <div><h4>The challenge</h4><p>A product sold individually by one retailer may appear as a multipack under a slightly different name elsewhere. Comparing listed prices directly can therefore lead to misleading conclusions about which retailer offers better value.</p></div>
