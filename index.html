@@ -218,25 +218,17 @@ details.exhibit summary { cursor: pointer; width: fit-content; }
 details.exhibit .fig { margin-top: 0.75rem; max-width: 34rem; }
 details.exhibit .fig img { mix-blend-mode: normal; border-radius: 2px; }
 
-/* about */
-.about .cols { row-gap: 2.5rem; align-items: start; }
-.about-main { grid-column: 1 / span 7; }
-.about-main p { max-width: 38rem; }
-.about-main p + p { margin-top: 0.9rem; }
-.about-main > p { font-size: 1.125rem; }
-.skills { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 38rem; }
-.skills h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+/* education and skills */
+.edu-skills .cols { row-gap: 2.5rem; align-items: start; }
+.edu-col { grid-column: 1 / span 5; }
+.skills { grid-column: 7 / span 6; }
+.edu-col h3, .skills h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
 .skill-grid { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; }
 .skill-grid dt { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.15rem; }
 .skill-grid dd { margin: 0; font-size: 0.975rem; line-height: 1.5; }
-.about-side { grid-column: 9 / span 4; display: grid; gap: 2.25rem; align-content: start; }
-.about-side h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
 .edu { padding-block: 0.8rem; border-top: 1px solid var(--line); font-size: 0.975rem; line-height: 1.45; }
 .edu .inst { font-weight: 500; }
 .edu .dates { color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
-.areas { list-style: none; margin: 0; padding: 0; }
-.areas li { padding: 0.55rem 0; border-top: 1px solid var(--line); font-size: 0.975rem; }
-.areas li:last-child { border-bottom: 1px solid var(--line); }
 details.more-info { margin-top: 1rem; font-size: 0.95rem; }
 details.more-info > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; }
 details.more-info > summary::-webkit-details-marker { display: none; }
@@ -279,9 +271,8 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 @media (max-width: 960px) {
   .portrait { max-width: 22rem; }
   .hero .cols { align-items: start; }
-  .hero-text, .portrait, .research-intro, .chart-body, .pc-main, .pc-side, .about-main, .about-side, .contact-text, .contact-links { grid-column: 1 / -1; }
+  .hero-text, .portrait, .research-intro, .chart-body, .pc-main, .pc-side, .edu-col, .skills, .contact-text, .contact-links { grid-column: 1 / -1; }
   .pd-split, .pd-vis.two { grid-template-columns: minmax(0, 1fr); }
-  .about-side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 3vw, 2.5rem); }
 }
 @media (max-width: 720px) {
   .js .menu-btn { display: inline-block; }
@@ -301,7 +292,6 @@ details.more-info[open] .chev { transform: rotate(180deg); }
   .wtp li .wl { grid-column: 1 / -1; }
   .wtp li .wtp-track { grid-column: 1; }
   .wtp-axis { margin: 0.35rem 3.5rem 0 0; }
-  .about-side { grid-template-columns: minmax(0, 1fr); }
   .acc-row { grid-template-columns: 6rem minmax(0, 1fr) 3rem; }
 }
 @media (max-width: 480px) { .skill-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -315,8 +305,8 @@ details.more-info[open] .chev { transform: rotate(180deg); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#about">About</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education &amp; Skills</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -594,69 +584,6 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 </section>
 </div>
 
-<section class="block about" id="about" aria-labelledby="h-about">
-  <div class="wrap">
-    <h2 id="h-about">About</h2>
-    <div class="cols">
-      <div class="about-main">
-        <p>My background in commercial strategy gives me a practical perspective on analytics. I&rsquo;m interested in understanding customer needs, evaluating business decisions and building solutions that make a measurable difference.</p>
-        <p>Outside the classroom, I explore AI adoption through consulting and evaluate early-stage businesses through venture capital.</p>
-        <div class="skills">
-          <h3>Skills</h3>
-          <dl class="skill-grid">
-            <div><dt>Programming</dt><dd>Python, R, SQL (MySQL)</dd></div>
-            <div><dt>Analytics</dt><dd>Causal inference, experimental design, regression analysis, conjoint analysis, Monte Carlo simulation</dd></div>
-            <div><dt>AI &amp; Machine Learning</dt><dd>LangGraph, RAG, MCP, LLM-based agents, scikit-learn</dd></div>
-            <div><dt>Visualization</dt><dd>Power BI, Tableau, advanced Excel</dd></div>
-          </dl>
-          <details class="more-info">
-            <summary><span>More skills and certification</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-            <dl class="more-info-body">
-              <div><dt>Programming</dt><dd>SPSS, Palisade @RISK</dd></div>
-              <div><dt>Analytics</dt><dd>Hypothesis testing, linear programming, route optimization</dd></div>
-              <div><dt>AI &amp; Machine Learning</dt><dd>ChromaDB, text sentiment analysis</dd></div>
-              <div><dt>Visualization</dt><dd>Excel Solver</dd></div>
-              <div><dt>Certification</dt><dd>Google Analytics Certification</dd></div>
-            </dl>
-          </details>
-        </div>
-      </div>
-      <aside class="about-side" aria-label="Education and areas of interest">
-        <div class="edu-wrap">
-          <h3>Education</h3>
-          <div class="edu">
-            <p class="inst">University of Rochester, Simon Business School</p>
-            <p>MS in Business Analytics, AI Specialization Track</p>
-            <p class="dates">Aug 2026 to Dec 2027</p>
-          </div>
-          <div class="edu">
-            <p class="inst">Lahore University of Management Sciences</p>
-            <p>BS in Management Science, with Honors</p>
-            <p class="dates">Aug 2019 to Jun 2023</p>
-          </div>
-          <details class="more-info">
-            <summary><span>Coursework</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-            <dl class="more-info-body">
-              <div><dt>Rochester</dt><dd>Statistics with Python, Programming with Python, Causal Analytics, Agentic AI, Deep Learning</dd></div>
-              <div><dt>LUMS</dt><dd>Research Methods in Business, Marketing Models, Decision Analysis, Business Data Management, Operations Management</dd></div>
-            </dl>
-          </details>
-        </div>
-        <div class="interests">
-          <h3>Areas of interest</h3>
-          <ul class="areas">
-            <li>Data Analytics</li>
-            <li>Business Strategy</li>
-            <li>Product Analytics</li>
-            <li>Experimentation</li>
-            <li>Applied AI</li>
-          </ul>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
 <section class="block experience" id="experience" aria-labelledby="h-exp">
   <div class="wrap">
     <h2 id="h-exp">Experience</h2>
@@ -743,6 +670,53 @@ details.more-info[open] .chev { transform: rotate(180deg); }
           <p class="org">LEAF Society, LUMS</p>
           <p>I led a 12-member team responsible for marketing and digital outreach. Together, we delivered three awareness campaigns, established four partnerships and grew our combined audience by more than 8,000 followers.</p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block edu-skills" id="education" aria-labelledby="h-edu">
+  <div class="wrap">
+    <h2 id="h-edu">Education &amp; Skills</h2>
+    <div class="cols">
+      <div class="edu-col">
+        <h3>Education</h3>
+          <div class="edu">
+            <p class="inst">University of Rochester, Simon Business School</p>
+            <p>MS in Business Analytics, AI Specialization Track</p>
+            <p class="dates">Aug 2026 to Dec 2027</p>
+          </div>
+          <div class="edu">
+            <p class="inst">Lahore University of Management Sciences</p>
+            <p>BS in Management Science, with Honors</p>
+            <p class="dates">Aug 2019 to Jun 2023</p>
+          </div>
+          <details class="more-info">
+            <summary><span>Coursework</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <dl class="more-info-body">
+              <div><dt>Rochester</dt><dd>Statistics with Python, Programming with Python, Causal Analytics, Agentic AI, Deep Learning</dd></div>
+              <div><dt>LUMS</dt><dd>Research Methods in Business, Marketing Models, Decision Analysis, Business Data Management, Operations Management</dd></div>
+            </dl>
+          </details>
+      </div>
+      <div class="skills">
+        <h3>Skills</h3>
+          <dl class="skill-grid">
+            <div><dt>Programming</dt><dd>Python, R, SQL (MySQL)</dd></div>
+            <div><dt>Analytics</dt><dd>Causal inference, experimental design, regression analysis, conjoint analysis, Monte Carlo simulation</dd></div>
+            <div><dt>AI &amp; Machine Learning</dt><dd>LangGraph, RAG, MCP, LLM-based agents, scikit-learn</dd></div>
+            <div><dt>Visualization</dt><dd>Power BI, Tableau, advanced Excel</dd></div>
+          </dl>
+          <details class="more-info">
+            <summary><span>More skills and certification</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <dl class="more-info-body">
+              <div><dt>Programming</dt><dd>SPSS, Palisade @RISK</dd></div>
+              <div><dt>Analytics</dt><dd>Hypothesis testing, linear programming, route optimization</dd></div>
+              <div><dt>AI &amp; Machine Learning</dt><dd>ChromaDB, text sentiment analysis</dd></div>
+              <div><dt>Visualization</dt><dd>Excel Solver</dd></div>
+              <div><dt>Certification</dt><dd>Google Analytics Certification</dd></div>
+            </dl>
+          </details>
       </div>
     </div>
   </div>
