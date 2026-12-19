@@ -219,9 +219,13 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 .role { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem clamp(1.25rem, 3vw, 2.5rem); padding-block: 1.4rem; border-top: 1px solid var(--line); }
 .when { font-size: 0.9rem; color: var(--muted); padding-top: 0.2rem; }
 .role h4 { font-size: 1.25rem; }
-.org { font-size: 0.95rem; color: var(--muted); margin: 0.1rem 0 0.7rem; }
-.role p + p { margin-top: 0.7rem; }
+.job { font-size: 0.95rem; font-weight: 500; margin: 0.2rem 0 0.7rem; }
+.desc { margin: 0; }
 .role-body p { max-width: 42rem; }
+.role details.more-info { margin-top: 0.9rem; }
+.achv-list { list-style: none; margin: 0.6rem 0 0; padding: 0.75rem 0 0; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; font-size: 0.95rem; line-height: 1.5; max-width: 42rem; }
+.achv-list li { position: relative; padding-left: 1rem; }
+.achv-list li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.45rem; border-top: 1px solid var(--muted); }
 
 /* contact */
 .contact .cols { row-gap: 1.75rem; align-items: start; }
@@ -536,46 +540,65 @@ details.more-info[open] .chev { transform: rotate(180deg); }
       <div class="role">
         <p class="when">Oct 2025 to Jun 2026</p>
         <div class="role-body">
-          <h4>Assistant Key Account Manager</h4>
-          <p class="org">Shan Foods</p>
-          <p>I managed commercial planning for a $42 million annual portfolio of key chain accounts. Working closely with the Supply Chain, Trade Activation and Trade Marketing teams, I analyzed sell-in and sell-out data to find growth opportunities, improve forecasts and plan brand- and variant-specific promotions.</p>
-          <p>One initiative compared sales under price discounts and product bundles, then expanded the better-performing bundles across recipe mixes and convenience foods, contributing to 40% growth in sales value and 22% in volume. I also led a frontline team of 50+ brand ambassadors, merchandisers and order bookers responsible for displays, product availability and in-store execution.</p>
+          <h4>Shan Foods</h4>
+          <p class="job">Assistant Key Account Manager</p>
+          <p class="desc">Managed key chain accounts with supply chain and trade teams, evaluated promotional effectiveness and used sell-in and sell-out analysis to find growth opportunities and improve forecasts.</p>
+          <details class="more-info achv">
+            <summary><span>View achievements</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <ul class="achv-list">
+              <li>Managed commercial planning for a $42 million annual portfolio.</li>
+              <li>Compared discounts with bundles and expanded the stronger bundles across recipe mixes and convenience foods, contributing to 40% growth in sales value and 22% in volume.</li>
+              <li>Led a frontline team of 50+ brand ambassadors, merchandisers and order bookers covering displays, product availability and in-store execution.</li>
+            </ul>
+          </details>
         </div>
       </div>
       <div class="role">
         <p class="when">Apr 2024 to Oct 2025</p>
         <div class="role-body">
-          <h4>Key Account Executive</h4>
-          <p class="org">Reckitt Benckiser</p>
-          <p>I led a PKR 500M+ local modern trade portfolio across eight categories, including personal wash, surface care, pest control and pharma, and consistently delivered commercial targets. I led the FY&rsquo;25 joint business planning negotiations covering trade investment, quarterly sales targets, primary share of shelf and execution KPIs.</p>
-          <p>A major part of the role was matching inventory to expected demand. I worked with the distribution team on inventory, credit, payment recovery and supply planning, and aligned distributor stock with two to two and a half weeks of expected demand, which improved forecast accuracy to over 90%. I also built growth plans for priority and seasonal categories with the Trade Marketing and Channel teams.</p>
+          <h4>Reckitt Benckiser</h4>
+          <p class="job">Key Account Executive</p>
+          <p class="desc">Managed local modern trade accounts, worked with the distribution team on inventory, credit and supply planning, and built growth plans for priority and seasonal categories.</p>
+          <details class="more-info achv">
+            <summary><span>View achievements</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <ul class="achv-list">
+              <li>Led a PKR 500M+ local modern trade portfolio across eight categories and consistently delivered commercial targets.</li>
+              <li>Led FY&rsquo;25 joint business planning negotiations on trade investment, quarterly sales targets, primary share of shelf and execution KPIs.</li>
+              <li>Aligned distributor stock with two to two and a half weeks of expected demand, improving forecast accuracy to over 90%.</li>
+            </ul>
+          </details>
         </div>
       </div>
       <div class="role">
         <p class="when">Oct 2023 to Apr 2024</p>
         <div class="role-body">
-          <h4>Management Trainee</h4>
-          <p class="org">Coca-Cola Beverages</p>
-          <p>I led distribution performance, sales execution and outlet expansion across about 600 retail and on-premise outlets. Working directly with retailers and distribution teams gave me firsthand exposure to how commercial decisions translate into everyday operations.</p>
-          <p>I improved in-store execution standards through cooler compliance and visibility, led the pilot rollout and adoption of CCI Next to move order-taking from traditional to digital, and redesigned pre-sell and spot-sell routes to improve market coverage.</p>
+          <h4>Coca-Cola Beverages</h4>
+          <p class="job">Management Trainee</p>
+          <p class="desc">Led distribution performance, sales execution and outlet expansion across about 600 retail and on-premise outlets, working directly with retailers and distribution teams.</p>
+          <details class="more-info achv">
+            <summary><span>View achievements</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <ul class="achv-list">
+              <li>Improved in-store execution through cooler compliance and visibility standards.</li>
+              <li>Led the pilot rollout and adoption of CCI Next, moving order-taking from traditional to digital.</li>
+              <li>Redesigned pre-sell and spot-sell routes to improve market coverage.</li>
+            </ul>
+          </details>
         </div>
       </div>
       <div class="role">
         <p class="when">Jun 2023 to Sep 2023</p>
         <div class="role-body">
-          <h4>Growth Associate</h4>
-          <p class="org">Dastgyr Technologies</p>
-          <p>At Dastgyr, I worked on customer retention and purchasing behavior for a B2B e-commerce platform. Using SQL dashboards and MoEngage, I analyzed customer lifecycle metrics and worked with the BizOps team on reporting infrastructure.</p>
-          <p>I ran A/B tests of targeted promotions to win back hard- and soft-churned users and refine promotion strategy, contributing to a 25% increase in average order value.</p>
+          <h4>Dastgyr Technologies</h4>
+          <p class="job">Growth Associate</p>
+          <p class="desc">Analyzed customer lifecycle metrics for a B2B e-commerce platform and A/B tested win-back promotions for churned users, contributing to a 25% increase in average order value.</p>
         </div>
       </div>
       <div class="role">
         <p class="when">Jul 2022 to Sep 2022</p>
         <div class="role-body">
-          <h4>Sales Intern</h4>
-          <p class="org">Procter &amp; Gamble</p>
-          <p>During my internship at P&amp;G, I spent over 100 hours on field research across three major sales channels, analyzing route-to-market execution and benchmarking how competitors distributed and displayed their products.</p>
-          <p>I diagnosed dispatch bottlenecks, revamped the supply officer compensation model, and recommended digital, operational and resource-allocation changes to improve channel performance and reduce total costs.</p>
+          <h4>Procter &amp; Gamble</h4>
+          <p class="job">Sales Intern</p>
+          <p class="desc">Spent 100+ hours on field research across three sales channels, benchmarked competitor distribution, diagnosed dispatch bottlenecks and revamped the supply officer compensation model.</p>
         </div>
       </div>
     </div>
@@ -583,35 +606,35 @@ details.more-info[open] .chev { transform: rotate(180deg); }
     <div class="exp-group">
       <h3>Leadership</h3>
       <div class="role">
-        <p class="when">Aug 2026 to Dec 2026</p>
+        <p class="when">Aug 2026 to present</p>
         <div class="role-body">
-          <h4>Consultant</h4>
-          <p class="org">Simon Vision Consulting, University of Rochester</p>
-          <p>I worked with client leadership to assess the organization&rsquo;s readiness to adopt AI. Our work involved evaluating potential AI use cases and developing a framework that helped management prioritize investments.</p>
+          <h4>Simon Venture Fund, University of Rochester</h4>
+          <p class="job">VC Analyst</p>
+          <p class="desc">Support deals through screening and due diligence, researching each company and its market, staying in touch with founders and writing investment briefs that inform the team&rsquo;s investment decisions.</p>
         </div>
       </div>
       <div class="role">
-        <p class="when">Aug 2026 to present</p>
+        <p class="when">Aug 2026 to Dec 2026</p>
         <div class="role-body">
-          <h4>VC Analyst</h4>
-          <p class="org">Simon Venture Fund, University of Rochester</p>
-          <p>I support deals moving through the fund&rsquo;s screening and due diligence. I research each company and its market, stay in touch with founders and turn my findings into investment briefs that inform the team&rsquo;s decision to invest.</p>
+          <h4>Simon Vision Consulting, University of Rochester</h4>
+          <p class="job">Consultant</p>
+          <p class="desc">Assessed a client&rsquo;s readiness to adopt AI with its leadership, evaluated potential use cases and developed a framework that helped management prioritize investments.</p>
         </div>
       </div>
       <div class="role">
         <p class="when">Jun 2021 to Jan 2022</p>
         <div class="role-body">
-          <h4>National Communications Manager and Sales Director</h4>
-          <p class="org">AIESEC in LUMS</p>
-          <p>I led national communications and sales initiatives supporting international internship opportunities, built four sales performance trackers and secured the chapter&rsquo;s first participant placement in its international internship program. I also led a global event bringing together 100+ chapters across 20+ countries, which secured three new partnerships.</p>
+          <h4>AIESEC in LUMS</h4>
+          <p class="job">National Communications Manager and Sales Director</p>
+          <p class="desc">Ran national communications and sales for international internships, secured the chapter&rsquo;s first participant placement and led a global event for 100+ chapters across 20+ countries, which brought in three partnerships.</p>
         </div>
       </div>
       <div class="role">
         <p class="when">Aug 2020 to Jul 2021</p>
         <div class="role-body">
-          <h4>Marketing Director</h4>
-          <p class="org">LEAF Society, LUMS</p>
-          <p>I led a 12-member team responsible for marketing and digital outreach. Together, we delivered three awareness campaigns, established four partnerships and grew our combined audience by more than 8,000 followers.</p>
+          <h4>LEAF Society, LUMS</h4>
+          <p class="job">Marketing Director</p>
+          <p class="desc">Led a 12-member marketing and digital outreach team that delivered three awareness campaigns, established four partnerships and grew the combined audience by more than 8,000 followers.</p>
         </div>
       </div>
     </div>
