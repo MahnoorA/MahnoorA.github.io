@@ -81,7 +81,7 @@ section[id], div[id] { scroll-margin-top: 4rem; }
 .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1.25rem, 3vw, 2.5rem); }
 
 /* hero */
-.hero { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.25rem, 5vw, 3.75rem); }
+.hero { padding-block: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.75rem, 4vw, 2.75rem); }
 .hero .cols { align-items: center; row-gap: 2rem; }
 .hero-text { grid-column: 1 / span 8; }
 .hero h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
@@ -92,7 +92,8 @@ section[id], div[id] { scroll-margin-top: 4rem; }
 .social { list-style: none; display: flex; gap: 0.25rem; margin: 0; padding: 0; }
 .social a { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; color: var(--muted); text-decoration: none; border-radius: 2px; }
 .social a:hover { color: var(--plum); }
-.portrait { grid-column: 9 / span 4; margin: 0; }
+.portrait { --off: 9px; grid-column: 9 / span 4; width: 90%; justify-self: end; margin: 0 var(--off) var(--off) 0; position: relative; isolation: isolate; }
+.portrait::before { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--plum); border-radius: 2px; transform: translate(var(--off), var(--off)); z-index: -1; pointer-events: none; }
 .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; background: var(--line); }
 
 /* projects: cards with expandable details */
@@ -239,7 +240,7 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 
 /* tablet and below */
 @media (max-width: 960px) {
-  .portrait { max-width: 22rem; }
+  .portrait { max-width: 19.8rem; width: auto; justify-self: stretch; }
   .hero .cols { align-items: start; }
   .hero-text, .portrait, .pc-main, .pc-side, .edu-col, .skills, .contact-text, .contact-links { grid-column: 1 / -1; }
   .pd-split, .pd-vis.two { grid-template-columns: minmax(0, 1fr); }
@@ -251,7 +252,7 @@ details.more-info[open] .chev { transform: rotate(180deg); }
   .js .nav a { padding-block: 0.65rem; border-bottom: 0; }
   .nav { flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; }
   .bar { flex-wrap: wrap; }
-  .portrait { max-width: 15rem; }
+  .portrait { --off: 8px; max-width: 13.5rem; }
   .fig-scroll img { min-width: 42rem; }
   .fig-scroll.narrow img { min-width: 30rem; }
   .pd-secs, .fig.ov { grid-template-columns: minmax(0, 1fr); }
