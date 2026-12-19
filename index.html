@@ -95,36 +95,6 @@ section[id], div[id] { scroll-margin-top: 4rem; }
 .portrait { grid-column: 9 / span 4; margin: 0; }
 .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; background: var(--line); }
 
-/* featured research chart */
-.research .cols { row-gap: 1.75rem; align-items: start; }
-.research-intro { grid-column: 1 / span 5; }
-.research-intro h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
-.chart-sub { color: var(--muted); }
-.seg { display: flex; gap: 1.5rem; margin-top: 1.25rem; border-bottom: 1px solid var(--line); }
-.seg button { background: none; border: 0; padding: 0.35rem 0; margin-bottom: -1px; border-bottom: 2px solid transparent; cursor: pointer; font-size: 0.975rem; color: var(--muted); }
-.seg button:hover { color: var(--ink); }
-.seg button[aria-pressed="true"] { color: var(--ink); font-weight: 500; border-bottom-color: var(--plum); }
-.takeaway { margin-top: 1.25rem; padding-left: 1rem; border-left: 2px solid var(--plum); font-size: 1.15rem; line-height: 1.4; }
-.chart-body { grid-column: 7 / span 6; }
-.ladder { list-style: none; margin: 0; padding: 0; }
-.rung { display: grid; grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr); gap: 0.25rem 1rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--line); }
-.rung:first-child { border-top: 0; padding-top: 0.2rem; }
-.lab { font-size: 0.9rem; line-height: 1.35; }
-.k-iv .lab, .k-check .lab { font-weight: 500; }
-.track { position: relative; height: 1.15rem; }
-.track::after { content: ""; position: absolute; left: var(--ref); top: -0.75rem; bottom: -0.75rem; border-left: 1px dashed rgba(38, 37, 34, 0.45); }
-.bar-fill { display: flex; height: 100%; width: var(--w); }
-.bar-fill i { display: block; background: var(--olive); }
-.bar-fill i.over { background: repeating-linear-gradient(135deg, var(--plum) 0 2px, rgba(113, 59, 71, 0.14) 2px 5px); }
-.val { position: absolute; left: var(--w); top: 50%; transform: translateY(-50%); margin-left: 0.5rem; font-size: 0.9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.k-naive .val { color: var(--plum); font-weight: 500; }
-.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
-.legend span::before { content: ""; display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.4rem; vertical-align: -0.1em; background: var(--olive); }
-.legend .lg-over::before { background: repeating-linear-gradient(135deg, var(--plum) 0 2px, rgba(113, 59, 71, 0.14) 2px 5px); }
-.legend .lg-ref::before { width: 0; height: 0.9rem; background: none; border-left: 1px dashed rgba(38, 37, 34, 0.6); margin-right: 0.55rem; }
-.key { margin-top: 0.9rem; font-size: 0.85rem; color: var(--muted); max-width: 34rem; }
-.chart-link { margin-top: 0.9rem; font-size: 0.95rem; }
-
 /* projects: cards with expandable details */
 .projects .sec-title { margin-bottom: 0.5rem; }
 .pc { border-top: 1px solid var(--line); padding-block: clamp(1.75rem, 4vw, 2.5rem); scroll-margin-top: 4.5rem; }
@@ -271,7 +241,7 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 @media (max-width: 960px) {
   .portrait { max-width: 22rem; }
   .hero .cols { align-items: start; }
-  .hero-text, .portrait, .research-intro, .chart-body, .pc-main, .pc-side, .edu-col, .skills, .contact-text, .contact-links { grid-column: 1 / -1; }
+  .hero-text, .portrait, .pc-main, .pc-side, .edu-col, .skills, .contact-text, .contact-links { grid-column: 1 / -1; }
   .pd-split, .pd-vis.two { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
@@ -281,7 +251,6 @@ details.more-info[open] .chev { transform: rotate(180deg); }
   .js .nav a { padding-block: 0.65rem; border-bottom: 0; }
   .nav { flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; }
   .bar { flex-wrap: wrap; }
-  .rung { grid-template-columns: minmax(0, 1fr); }
   .portrait { max-width: 15rem; }
   .fig-scroll img { min-width: 42rem; }
   .fig-scroll.narrow img { min-width: 30rem; }
@@ -337,33 +306,6 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 </section>
 
 <div id="work">
-<section class="block research" aria-labelledby="h-research">
-  <div class="wrap">
-    <h2 id="h-research">Featured research</h2>
-    <div class="cols">
-      <div class="research-intro">
-        <h3 id="chart-title">How much do ads increase visits?</h3>
-        <p class="chart-sub" id="chart-sub"></p>
-        <div class="seg" role="group" aria-label="Outcome">
-          <button type="button" data-set="visits" aria-pressed="true">Visits</button>
-          <button type="button" data-set="conversions" aria-pressed="false">Purchases</button>
-        </div>
-        <p class="takeaway" id="takeaway" aria-live="polite"></p>
-      </div>
-      <div class="chart-body">
-        <ul class="ladder" id="ladder" aria-label="Estimated increase by method"></ul>
-        <div class="legend" aria-hidden="true">
-          <span class="lg-base">Experimental effect</span>
-          <span class="lg-over">Overestimate</span>
-          <span class="lg-ref">Dashed line: experiment</span>
-        </div>
-        <p class="key">Increase in percentage points. Data: 2.1M-user ad experiment.</p>
-        <p class="chart-link"><a href="#proj-ads">Explore the Project</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="block projects" aria-labelledby="h-projects" id="projects">
   <div class="wrap">
     <h2 class="sec-title" id="h-projects">Featured projects</h2>
@@ -414,7 +356,7 @@ details.more-info[open] .chev { transform: rotate(180deg); }
             <a href="images/ad-overlap.png" target="_blank" rel="noopener"><img src="images/ad-overlap.png" width="1380" height="580" alt="Histogram of the estimated propensity of exposure for exposed and unexposed users. Unexposed users are concentrated near zero, while exposed users are spread across the range."></a>
             <figcaption>Overlap check: estimated probability of exposure for exposed and unexposed users. The groups overlap, but unexposed users cluster near zero. Select the figure to view it larger.</figcaption>
           </figure></div>
-          <p class="pd-links"><a href="#work">See the interactive chart</a><a class="gh-proj" data-path="ad-impact-causal-inference" href="#" hidden>View project on GitHub</a></p>
+          <p class="pd-links"><a class="gh-proj" data-path="ad-impact-causal-inference" href="#" hidden>View project on GitHub</a></p>
         </div></div>
       </div>
     </article>
@@ -761,66 +703,6 @@ var CONFIG = { github: "MahnoorA", repo: "Projects" };
   btn.addEventListener("click", function () { setMenu(btn.getAttribute("aria-expanded") !== "true"); });
   nav.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
-
-  /* ladder chart: every value is from the Criteo uplift experiment, 2.1M-user sample */
-  var SETS = {
-    visits: {
-      title: "How much do ads increase visits?",
-      sub: "Six methods, one randomized experiment.",
-      max: 47, ref: 21.79,
-      rows: [
-        ["Simple comparison", 37.42, "naive"],
-        ["Propensity strata", 28.91, "obs"],
-        ["Regression", 25.51, "obs"],
-        ["Weighting", 24.94, "obs"],
-        ["Experimental estimate", 21.79, "iv"],
-        ["Check: all 14M users", 21.5, "check"]
-      ],
-      noun: "visits"
-    },
-    conversions: {
-      title: "How much do ads increase purchases?",
-      sub: "Five methods, same experiment.",
-      max: 6.2, ref: 2.638,
-      rows: [
-        ["Simple comparison", 4.942, "naive"],
-        ["Propensity strata", 4.573, "obs"],
-        ["Weighting", 4.026, "obs"],
-        ["Regression", 3.524, "obs"],
-        ["Experimental estimate", 2.638, "iv"]
-      ],
-      noun: "purchases"
-    }
-  };
-  var ladder = document.getElementById("ladder");
-  var take = document.getElementById("takeaway");
-  var title = document.getElementById("chart-title");
-  var sub = document.getElementById("chart-sub");
-  var tabs = document.querySelectorAll(".seg button");
-
-  function pct(a, b) { return Math.round((a / b - 1) * 100); }
-  function draw(key) {
-    var s = SETS[key], html = "", obs = [], naive = 0;
-    var ref = (s.ref / s.max * 100).toFixed(2) + "%";
-    s.rows.forEach(function (r) {
-      var v = r[1], kind = r[2];
-      if (kind === "obs") obs.push(v);
-      if (kind === "naive") naive = v;
-      var base = Math.min(v, s.ref), over = Math.max(v - s.ref, 0);
-      html += '<li class="rung k-' + kind + '"><div class="lab">' + r[0] + '</div>' +
-        '<div class="track" style="--w:' + (v / s.max * 100).toFixed(1) + '%;--ref:' + ref + '">' +
-        '<div class="bar-fill"><i style="flex:' + base.toFixed(3) + '"></i>' +
-        (over > 0 ? '<i class="over" style="flex:' + over.toFixed(3) + '"></i>' : '') +
-        '</div><span class="val">+' + v.toFixed(1) + '</span></div></li>';
-    });
-    ladder.innerHTML = html;
-    title.textContent = s.title;
-    sub.textContent = s.sub;
-    take.textContent = "A simple comparison overstates the effect on " + s.noun + " by " + pct(naive, s.ref) + "%.";
-    tabs.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === key)); });
-  }
-  tabs.forEach(function (b) { b.addEventListener("click", function () { draw(b.dataset.set); }); });
-  draw("visits");
 
   /* project cards: expandable details */
   var cards = Array.prototype.slice.call(document.querySelectorAll(".pc"));
