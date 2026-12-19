@@ -67,8 +67,7 @@ section[id], div[id] { scroll-margin-top: 4rem; }
 
 /* header */
 .top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
-.brand { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; text-decoration: none; }
+.bar { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; min-height: 3.5rem; }
 .nav { display: flex; gap: 1.75rem; font-size: 0.95rem; }
 .nav a { text-decoration: none; padding-block: 0.25rem; border-bottom: 1px solid transparent; }
 .nav a:hover { color: var(--plum); border-bottom-color: var(--plum); }
@@ -83,19 +82,17 @@ section[id], div[id] { scroll-margin-top: 4rem; }
 
 /* hero */
 .hero { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.25rem, 5vw, 3.75rem); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "eyebrow photo" "name photo" "body photo"; column-gap: clamp(2rem, 7vw, 6rem); align-content: center; }
-.eyebrow { grid-area: eyebrow; font-size: 0.78rem; line-height: 1.4; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.15rem; }
-.hero h1 { grid-area: name; font-size: clamp(2.7rem, 6.6vw, 5rem); line-height: 1.02; letter-spacing: -0.02em; }
-.hero-body { grid-area: body; margin-top: clamp(1.25rem, 2.5vw, 1.75rem); }
+.hero .cols { align-items: center; row-gap: 2rem; }
+.hero-text { grid-column: 1 / span 8; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
 .lead { font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; max-width: 31rem; }
-.lead + .lead { margin-top: 0.7rem; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
 .btn { display: inline-block; background: var(--plum); color: var(--bg); padding: 0.7rem 1.35rem; border-radius: 2px; text-decoration: none; font-size: 0.975rem; font-weight: 500; }
 .btn:hover { background: var(--ink); color: var(--bg); }
 .social { list-style: none; display: flex; gap: 0.25rem; margin: 0; padding: 0; }
 .social a { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; color: var(--muted); text-decoration: none; border-radius: 2px; }
 .social a:hover { color: var(--plum); }
-.portrait { grid-area: photo; align-self: center; width: clamp(8.5rem, 14vw, 11.5rem); margin: 0; }
+.portrait { grid-column: 9 / span 4; margin: 0; }
 .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; background: var(--line); }
 
 /* featured research chart */
@@ -280,7 +277,9 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 
 /* tablet and below */
 @media (max-width: 960px) {
-  .research-intro, .chart-body, .pc-main, .pc-side, .about-main, .about-side, .contact-text, .contact-links { grid-column: 1 / -1; }
+  .portrait { max-width: 22rem; }
+  .hero .cols { align-items: start; }
+  .hero-text, .portrait, .research-intro, .chart-body, .pc-main, .pc-side, .about-main, .about-side, .contact-text, .contact-links { grid-column: 1 / -1; }
   .pd-split, .pd-vis.two { grid-template-columns: minmax(0, 1fr); }
   .about-side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 3vw, 2.5rem); }
 }
@@ -292,10 +291,7 @@ details.more-info[open] .chev { transform: rotate(180deg); }
   .nav { flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; }
   .bar { flex-wrap: wrap; }
   .rung { grid-template-columns: minmax(0, 1fr); }
-  .hero-grid { grid-template-areas: "eyebrow eyebrow" "name photo" "body body"; column-gap: 1.25rem; }
-  .hero h1 { align-self: center; }
-  .portrait { width: 5.75rem; align-self: center; }
-  .eyebrow { font-size: 0.72rem; letter-spacing: 0.12em; margin-bottom: 0.9rem; }
+  .portrait { max-width: 15rem; }
   .fig-scroll img { min-width: 42rem; }
   .fig-scroll.narrow img { min-width: 30rem; }
   .pd-secs, .fig.ov { grid-template-columns: minmax(0, 1fr); }
@@ -316,7 +312,6 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top"><span aria-hidden="true">MA.</span><span class="sr">Mahnoor Abbasi, back to top</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#work">Work</a>
@@ -331,12 +326,10 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 <span id="top"></span>
 
 <section class="hero" aria-labelledby="name">
-  <div class="wrap hero-grid">
-    <p class="eyebrow">Business Analytics <span aria-hidden="true">&middot;</span> Strategy <span aria-hidden="true">&middot;</span> AI</p>
-    <h1 id="name">Mahnoor Abbasi.</h1>
-    <div class="hero-body">
+  <div class="wrap cols">
+    <div class="hero-text">
+      <h1 id="name">Mahnoor Abbasi.</h1>
       <p class="lead">Business Analytics graduate student at the University of Rochester, with nearly three years of commercial experience across Coca-Cola, Reckitt and Shan Foods.</p>
-      <p class="lead">Curious about people, data and better business decisions.</p>
       <div class="hero-actions">
         <a class="btn" href="#work">Explore my work</a>
         <!-- Icons: Feather (MIT licence) -->
