@@ -128,26 +128,59 @@ section[id], div[id] { scroll-margin-top: 4rem; }
 .key { margin-top: 0.9rem; font-size: 0.85rem; color: var(--muted); max-width: 34rem; }
 .chart-link { margin-top: 0.9rem; font-size: 0.95rem; }
 
-/* projects: shared */
-.proj-meta { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem; }
-.proj h3 { font-size: clamp(1.5rem, 2.4vw, 1.85rem); }
-.sum + .sum { margin-top: 0.8rem; }
-.sum { margin-top: 0.9rem; }
-.res { margin-top: 1rem; padding-left: 1rem; border-left: 2px solid var(--olive); }
-.res b, .sum b { font-weight: 500; }
-.tools { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
-.plinks { margin-top: 0.9rem; font-size: 0.95rem; }
-.feature { padding-block: clamp(2rem, 4.5vw, 3rem); border-top: 1px solid var(--line); }
-.projects > .wrap > .sec-title { margin-bottom: 0.25rem; }
+/* projects: cards with expandable details */
+.projects .sec-title { margin-bottom: 0.5rem; }
+.pc { border-top: 1px solid var(--line); padding-block: clamp(1.75rem, 4vw, 2.5rem); scroll-margin-top: 4.5rem; }
+.pc-face { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1.25rem, 3vw, 2.5rem); row-gap: 1.5rem; align-items: start; }
+.pc-main { grid-column: 1 / span 7; }
+.pc-side { grid-column: 9 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+.pc-title { font-size: clamp(1.5rem, 2.4vw, 1.85rem); }
+.pc.sm .pc-title { font-size: 1.3rem; }
+.pc-sum { margin-top: 0.75rem; max-width: 34rem; }
+.pc.sm .pc-sum { font-size: 0.975rem; margin-top: 0.5rem; }
+.pc-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.1rem 0 0; padding: 0; }
+.pc-tags li { font-size: 0.8rem; line-height: 1; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0.35rem 0.6rem; }
+.pc-find { margin: 0; padding-left: 1rem; border-left: 2px solid var(--olive); font-size: 1.05rem; line-height: 1.45; }
+.pc.sm .pc-find { font-size: 1rem; }
+.pc-find b { font-weight: 500; }
+.pc-btn { display: none; align-items: center; gap: 0.5rem; background: none; border: 0; padding: 0.35rem 0; cursor: pointer; font-size: 0.95rem; color: var(--ink); }
+.js .pc-btn { display: inline-flex; }
+.pc-btn:hover { color: var(--plum); }
+.pc-btn .chev { color: var(--plum); transition: transform 0.3s ease; }
+.pc-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+/* the panel animates its height; hidden content leaves the tab order and the accessibility tree */
+.js .pc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+.js .pc-panel > .pd { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s linear 0.35s; }
+.js .pc.open .pc-panel { grid-template-rows: 1fr; }
+.js .pc.open .pc-panel > .pd { visibility: visible; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .js .pc-panel, .js .pc-panel > .pd, .pc-btn .chev { transition: none; }
+}
+.pd-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-top: 1.75rem; }
+.pd-in > *, .pd-vis > *, .pd-secs > * { min-width: 0; }
+.pd-ctx { font-size: 0.875rem; color: var(--muted); }
+.pd-secs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem); }
+.pd-sec { border-top: 1px solid var(--line); padding-top: 0.85rem; }
+.pd-sec h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.pd-sec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; font-size: 0.975rem; line-height: 1.5; }
+.pd-sec li { position: relative; padding-left: 1rem; }
+.pd-sec li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.45rem; border-top: 1px solid var(--muted); }
+.pd-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.pd-split .pd-secs { grid-template-columns: minmax(0, 1fr); }
+.pd-vis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.pd-vis.two { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.fig.ov { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.fig.ov figcaption { margin-top: 0; }
+.pd-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 0.95rem; }
+.pd-links:empty { display: none; }
+.pd-sec .acc { margin-top: 1rem; border-top: 0; padding-top: 0; }
+details.exhibit { margin-top: 0; }
+
 .fig { margin: 0; }
 .fig img { width: 100%; mix-blend-mode: multiply; }
 .fig figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); max-width: 44rem; }
-.shot { aspect-ratio: 16 / 10; }
-
-/* feature 1: price intelligence (text left, evidence right, 2x2 notes below) */
-.f1 .cols { row-gap: 2rem; align-items: start; }
-.f1-text { grid-column: 1 / span 5; }
-.f1-evidence { grid-column: 7 / span 6; }
+.fig-scroll { overflow-x: auto; }
 .acc { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 .acc h4 { font-family: var(--sans); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.75rem; letter-spacing: 0; }
 .acc-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 3.5rem; gap: 0.75rem; align-items: center; font-size: 0.9rem; padding-block: 0.25rem; }
@@ -157,33 +190,6 @@ section[id], div[id] { scroll-margin-top: 4rem; }
 .acc-row.final span:last-child { font-weight: 500; }
 .acc-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .acc-note { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); }
-.f1-notes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem); margin: 0.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.f1-notes h4 { font-size: 1.15rem; margin-bottom: 0.3rem; }
-.f1-notes p { font-size: 1rem; }
-
-/* feature 2: causal impact (title left, text right, wide figure, ruled table) */
-.f2 .cols { row-gap: 1.75rem; align-items: start; }
-.f2-head { grid-column: 1 / span 4; }
-.f2-lede { grid-column: 5 / span 8; }
-.f2-lede .sum:first-child { margin-top: 0; }
-.f2-fig { grid-column: 1 / -1; padding-block: 0.5rem 0; }
-.f2-side { grid-column: 1 / span 4; }
-.f2-table { grid-column: 5 / span 8; margin: 0; }
-.f2-table > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line); }
-.f2-table > div:first-child { border-top: 0; padding-top: 0; }
-.f2-table dt { font-family: var(--serif); font-weight: 500; font-size: 1.05rem; }
-.f2-table dd { margin: 0; }
-.f2-side .fig figcaption { margin-top: 0.5rem; }
-.fig-scroll { overflow-x: auto; }
-
-/* feature 3: conjoint (chart left, text right, run-in notes in two text columns) */
-.f3 .cols { row-gap: 1.75rem; align-items: start; }
-.f3-chart { grid-column: 1 / span 7; }
-.f3-text { grid-column: 9 / span 4; }
-.f3-text h3 { margin-bottom: 0; }
-.f3-notes { grid-column: 1 / -1; column-count: 2; column-gap: clamp(1.25rem, 3vw, 2.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.f3-notes p { break-inside: avoid; margin-bottom: 0.8rem; }
-.f3-notes b { font-weight: 500; font-family: var(--serif); font-size: 1.05rem; }
 .wtp { margin: 0; }
 .wtp h4 { font-family: var(--sans); font-size: 0.9rem; font-weight: 500; letter-spacing: 0; margin-bottom: 0.25rem; }
 .wtp-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
@@ -214,24 +220,6 @@ details.exhibit { margin-top: 1.25rem; font-size: 0.95rem; }
 details.exhibit summary { cursor: pointer; width: fit-content; }
 details.exhibit .fig { margin-top: 0.75rem; max-width: 34rem; }
 details.exhibit .fig img { mix-blend-mode: normal; border-radius: 2px; }
-
-/* compact project list */
-.more-title { font-size: 1.4rem; margin-top: 1rem; padding-top: clamp(2rem, 4.5vw, 3rem); border-top: 1px solid var(--line); }
-.more-list { margin-top: 1rem; border-bottom: 1px solid var(--line); }
-details.more { border-top: 1px solid var(--line); }
-details.more > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem) 1.25rem; gap: 1rem; align-items: baseline; padding: 1rem 0; }
-details.more > summary::-webkit-details-marker { display: none; }
-details.more > summary::after { content: "+"; grid-column: 3; text-align: right; color: var(--muted); }
-details.more[open] > summary::after { content: "\2212"; }
-details.more > summary:hover .t { color: var(--plum); }
-.t { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; line-height: 1.25; }
-.c { font-size: 0.875rem; color: var(--muted); }
-.more-body { padding: 0 0 1.75rem; max-width: 46rem; }
-.more-body .sum:first-child { margin-top: 0; }
-.case { margin: 1.25rem 0 0; display: grid; gap: 0.85rem; }
-.case > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--line); }
-.case dt { font-family: var(--serif); font-weight: 500; font-size: 1.05rem; }
-.case dd { margin: 0; }
 
 /* about */
 .about .cols { row-gap: 2.5rem; align-items: start; }
@@ -280,12 +268,10 @@ details.more > summary:hover .t { color: var(--plum); }
 
 /* tablet and below */
 @media (max-width: 960px) {
-  .hero-text, .portrait, .research-intro, .chart-body, .f1-text, .f1-evidence, .f2-head, .f2-lede, .f2-side, .f2-table,
-  .f3-chart, .f3-text, .about-main, .about-side, .contact-text, .contact-links { grid-column: 1 / -1; }
+  .hero-text, .portrait, .research-intro, .chart-body, .pc-main, .pc-side, .about-main, .about-side, .contact-text, .contact-links { grid-column: 1 / -1; }
+  .pd-split, .pd-vis.two { grid-template-columns: minmax(0, 1fr); }
   .portrait { max-width: 22rem; }
   .hero .cols { align-items: start; }
-  .f3-text { order: -1; }
-  .f3-notes { column-count: 1; }
   .about-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-side > .edu-wrap { grid-column: 1 / -1; }
 }
@@ -300,12 +286,9 @@ details.more > summary:hover .t { color: var(--plum); }
   .portrait { max-width: 15rem; }
   .fig-scroll img { min-width: 42rem; }
   .fig-scroll.narrow img { min-width: 30rem; }
-  .f1-notes { grid-template-columns: minmax(0, 1fr); }
-  .f2-table > div, .case > div, .skills dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .pd-secs, .fig.ov { grid-template-columns: minmax(0, 1fr); }
+  .skills dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
   .role { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
-  details.more > summary { grid-template-columns: minmax(0, 1fr) 1.25rem; gap: 0.15rem 1rem; }
-  details.more > summary .c { grid-column: 1; grid-row: 2; }
-  details.more > summary::after { grid-column: 2; grid-row: 1; }
   .wtp li { grid-template-columns: minmax(0, 1fr) 3rem; gap: 0.1rem 0.5rem; }
   .wtp li .wl { grid-column: 1 / -1; }
   .wtp li .wtp-track { grid-column: 1; }
@@ -392,84 +375,75 @@ details.more > summary:hover .t { color: var(--plum); }
 
 <section class="block projects" aria-labelledby="h-projects" id="projects">
   <div class="wrap">
-    <h2 class="sec-title" id="h-projects">Selected projects</h2>
-
-    <!-- 1. Price intelligence -->
-    <article class="proj feature f1" id="proj-price">
-      <div class="cols">
-        <div class="f1-text">
-          <p class="proj-meta">Agentic AI, University of Rochester</p>
-          <h3>AI-Powered Retail Price Intelligence</h3>
-          <p class="sum">Comparing prices across retailers becomes surprisingly difficult when identical products are listed under different names, package sizes and units of measurement.</p>
-          <p class="sum">Drawing on my experience in FMCG, I built and deployed a multi-agent AI system that retrieves product listings across six U.S. retailers, identifies equivalent products and standardizes prices for meaningful comparisons.</p>
-          <p class="res">Product matching accuracy improved from <b>82.6%</b> to <b>96.5%</b> when evaluated against manually verified listings.</p>
-          <div class="acc">
-            <h4>Product matching accuracy</h4>
-            <div class="acc-row"><span>Initial version</span><div class="acc-bar"><i style="--w:82.6%"></i></div><span>82.6%</span></div>
-            <div class="acc-row final"><span>Final version</span><div class="acc-bar"><i style="--w:96.5%"></i></div><span>96.5%</span></div>
-            <p class="acc-note">Evaluated against manually verified listings. An improvement of 13.9 percentage points.</p>
-          </div>
-          <p class="tools">LangGraph, ReAct agents, RAG with ChromaDB, MCP, SerpAPI, Python</p>
-          <p class="plinks"><a class="gh-proj" data-path="multi-agent-price-intelligence" href="#" hidden>View Project on GitHub</a></p>
+    <h2 class="sec-title" id="h-projects">Featured projects</h2>
+    <article class="pc" id="proj-price">
+      <div class="pc-face">
+        <div class="pc-main">
+          <h3 class="pc-title">AI-Powered Retail Price Intelligence</h3>
+          <p class="pc-sum">A multi-agent AI system that compares prices across six U.S. retailers, however each one lists the product.</p>
+          <ul class="pc-tags" aria-label="Tools and methods"><li>LangGraph</li><li>ReAct agents</li><li>RAG</li><li>MCP</li><li>Python</li></ul>
         </div>
-        <div class="f1-evidence">
-          <figure class="fig">
-            <div class="fig-scroll narrow" tabindex="0" role="region" aria-label="System flowchart, scrollable">
-            <img src="images/price-pipeline.png" width="595" height="867" alt="Flowchart of the price intelligence system in nine steps. A safety check sends off-topic or unsafe requests to a polite refusal. Otherwise the system understands the request, searches six retailers, reads every listing, checks whether listings are the same product, and takes a second look at unclear ones, searching again with better words if nothing matched. It then calculates and ranks prices, writes a short summary, fact-checks every price, rewriting the summary if a price is wrong, and shows the answer. Steps are marked as AI, plain code or live data.">
-            </div>
-            <figcaption>How the system answers a question. AI handles the safety check, understanding the request, unclear matches and the written summary. Plain code reads listings, matches products, calculates prices and fact-checks the summary. From the project.</figcaption>
-          </figure>
+        <div class="pc-side">
+          <p class="pc-find">Product matching accuracy rose from <b>82.6%</b> to <b>96.5%</b>.</p>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-price-d"><span class="lbl">View details</span><span class="sr"> for AI-Powered Retail Price Intelligence</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-        <div class="f1-notes">
-          <div><h4>The challenge</h4><p>A product sold individually by one retailer may appear as a multipack under a slightly different name elsewhere. Comparing listed prices directly can therefore lead to misleading conclusions about which retailer offers better value.</p></div>
-          <div><h4>System architecture</h4><p>I used LangGraph to coordinate a supervisor agent and specialized ReAct agents that handle user queries and access pricing tools. The system retrieves listings through SerpAPI and uses structured outputs to organize product information. Conditional routing and reflection loops let the agents check and revise their own work.</p></div>
-          <div><h4>Retrieval and integration</h4><p>I added retrieval-augmented generation (RAG) with ChromaDB and used the Model Context Protocol (MCP) to give the agents interoperable access to pricing tools.</p></div>
-          <div><h4>Reliability and evaluation</h4><p>Input and output guardrails wrap the system to keep its behavior predictable and safe. I evaluated product matching against manually verified listings, and accuracy improved by 13.9 percentage points, from 82.6% to 96.5%.</p></div>
-        </div>
+      </div>
+      <div class="pc-panel" id="proj-price-d">
+        <div class="pd"><div class="pd-in">
+          <p class="pd-ctx">Agentic AI, University of Rochester.</p>
+          <div class="pd-body pd-split"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>One retailer sells a single item. Another sells a multipack under a slightly different name.</li><li>Comparing listed prices directly can point to the wrong retailer.</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>A LangGraph supervisor agent coordinates specialized ReAct agents.</li><li>Listings come from SerpAPI and are organized with structured outputs.</li><li>RAG with ChromaDB, and MCP for access to pricing tools.</li><li>Routing and reflection loops let agents check and revise their work. Guardrails wrap inputs and outputs.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Checked against manually verified listings, accuracy improved by 13.9 percentage points.</li></ul><div class="acc"><div class="acc-row"><span>Initial version</span><div class="acc-bar"><i style="--w:82.6%"></i></div><span>82.6%</span></div><div class="acc-row final"><span>Final version</span><div class="acc-bar"><i style="--w:96.5%"></i></div><span>96.5%</span></div></div></div><div class="pd-sec"><h4>Impact</h4><ul><li>Prices are standardized, so retailers compare on value rather than on how a product is listed.</li><li>A final fact-check of every price keeps the written summary honest.</li></ul></div></div><div class="pd-vis"><figure class="fig">
+            <div class="fig-scroll narrow" tabindex="0" role="region" aria-label="System flowchart, scrollable"><img src="images/price-pipeline.png" width="595" height="867" alt="Flowchart of the price intelligence system in nine steps. A safety check sends off-topic or unsafe requests to a polite refusal. Otherwise the system understands the request, searches six retailers, reads every listing, checks whether listings are the same product, and takes a second look at unclear ones, searching again with better words if nothing matched. It then calculates and ranks prices, writes a short summary, fact-checks every price, rewriting the summary if a price is wrong, and shows the answer. Steps are marked as AI, plain code or live data."></div>
+            <figcaption>How the system answers a question. AI handles the safety check, understanding the request, unclear matches and the summary. Plain code reads listings, matches products, calculates prices and fact-checks the summary.</figcaption>
+          </figure></div></div>
+          <p class="pd-links"><a class="gh-proj" data-path="multi-agent-price-intelligence" href="#" hidden>View project on GitHub</a></p>
+        </div></div>
       </div>
     </article>
 
-    <!-- 2. Causal impact of advertising -->
-    <article class="proj feature f2" id="proj-ads">
-      <div class="cols">
-        <div class="f2-head">
-          <p class="proj-meta">Causal Analytics, University of Rochester. Team of four.</p>
-          <h3>Measuring the Causal Impact of Digital Advertising</h3>
+    <article class="pc" id="proj-ads">
+      <div class="pc-face">
+        <div class="pc-main">
+          <h3 class="pc-title">Measuring the Causal Impact of Digital Advertising</h3>
+          <p class="pc-sum">Testing how well six methods measure advertising's true effect, benchmarked against a 2.1M-user randomized experiment.</p>
+          <ul class="pc-tags" aria-label="Tools and methods"><li>Instrumental variables</li><li>Propensity scores</li><li>Python</li><li>statsmodels</li></ul>
         </div>
-        <div class="f2-lede">
-          <p class="sum">Customers who see an advertisement may already be more likely to visit a website. This makes it difficult to determine how much of their behavior can actually be attributed to advertising.</p>
-          <p class="sum">Using a randomized experiment involving 2.1 million users, I compared six estimation methods to investigate how selection bias affects advertising effectiveness estimates and how closely observational methods can approximate experimental results.</p>
-          <p class="res">A conventional comparison overstated the impact of advertising on website visits by approximately <b>72%</b>. The estimated causal effect was <b>21.8</b> percentage points, closely matching the <b>21.5</b>-point estimate obtained from the full dataset of 14 million users.</p>
-          <p class="tools">Instrumental variables, propensity scores, Python, statsmodels</p>
+        <div class="pc-side">
+          <p class="pc-find">A simple comparison overstated the effect on visits by <b>72%</b>.</p>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-ads-d"><span class="lbl">View details</span><span class="sr"> for Measuring the Causal Impact of Digital Advertising</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-        <figure class="fig f2-fig">
-          <div class="fig-scroll" tabindex="0" role="region" aria-label="Estimates chart, scrollable">
-          <img src="images/ad-estimates.png" width="1600" height="524" alt="Dot-and-whisker chart of seven estimates of advertising's effect on website visits and on conversion, in percentage points. Conventional comparisons are highest, regression, inverse-probability weighting and propensity-score stratification fall in between, and the instrumental-variable estimate adjusted for the 12 user characteristics is lowest, at about 21.8 for visits and 2.6 for conversion.">
-          </div>
-          <figcaption>Estimated effect of advertising on visits (left) and conversion (right), in percentage points, for each method. Bars are 95% confidence intervals and the dashed line marks the adjusted instrumental-variable estimate. Figure from the project notebook. For an interactive version, see <a href="#work">Featured research</a>.</figcaption>
-        </figure>
-        <div class="f2-side">
-          <figure class="fig">
+      </div>
+      <div class="pc-panel" id="proj-ads-d">
+        <div class="pd"><div class="pd-in">
+          <p class="pd-ctx">Causal Analytics, University of Rochester. Team of four.</p>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>People who see an ad may already be more likely to visit, so a simple comparison credits the ad for visits it did not cause.</li><li>How close can methods that need no experiment get to the experimental answer?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Criteo Uplift data: nearly 14 million users with random treatment assignment, actual ad exposure, and later visits and purchases. We used a random 15% sample.</li><li>Compared regression adjustment, inverse probability weighting and propensity score stratification against an instrumental variables estimate built on random assignment.</li><li>A balance check on 12 anonymized user traits found small gaps. The largest standardized difference was 0.049.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>The instrumental variables estimate was +21.8 percentage points in visits and +2.6 in purchases, for users whose exposure depended on assignment.</li><li>The simple comparison overstated purchases by 87%.</li><li>Adjusting for user traits narrowed the gap but still overshot visits by 14% to 33%.</li><li>The full 14 million users gave 21.5, close to the 21.8 estimate.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Without an experiment, even adjusted estimates can overstate what advertising delivers.</li><li>Caveats: anonymized variables limit interpretation, the estimates rest on instrumental variable assumptions, and the data covers two weeks.</li></ul></div></div></div><div class="pd-vis"><figure class="fig">
+            <div class="fig-scroll" tabindex="0" role="region" aria-label="Estimates chart, scrollable"><img src="images/ad-estimates.png" width="1600" height="524" alt="Dot-and-whisker chart of seven estimates of advertising's effect on website visits and on conversion, in percentage points. Conventional comparisons are highest, regression, inverse-probability weighting and propensity-score stratification fall in between, and the instrumental-variable estimate adjusted for the 12 user characteristics is lowest, at about 21.8 for visits and 2.6 for conversion."></div>
+            <figcaption>Estimated effect of ads on visits (left) and conversion (right), in percentage points. Bars are 95% confidence intervals and the dashed line is the adjusted instrumental variables estimate.</figcaption>
+          </figure>
+          <figure class="fig ov">
             <a href="images/ad-overlap.png" target="_blank" rel="noopener"><img src="images/ad-overlap.png" width="1380" height="580" alt="Histogram of the estimated propensity of exposure for exposed and unexposed users. Unexposed users are concentrated near zero, while exposed users are spread across the range."></a>
-            <figcaption>Overlap check from the project notebook: estimated probability of exposure for exposed and unexposed users. The groups overlap, but unexposed users are concentrated near zero. Select the figure to view it larger.</figcaption>
-          </figure>
-          <p class="plinks"><a class="gh-proj" data-path="ad-impact-causal-inference" href="#" hidden>View Project on GitHub</a></p>
-        </div>
-        <dl class="f2-table">
-          <div><dt>Research Question</dt><dd>How accurately can observational methods estimate the incremental impact of advertising when randomized experiments are unavailable?</dd></div>
-          <div><dt>Dataset</dt><dd>The Criteo Uplift dataset contains nearly 14 million users, 12 anonymized characteristics, randomized treatment assignments, actual ad exposure and subsequent website visits and purchases. Our analysis used a random 15% sample.</dd></div>
-          <div><dt>Methodology</dt><dd>We compared regression adjustment, inverse probability weighting and propensity score stratification against an instrumental variables approach that used randomized assignment to account for differences in actual ad exposure. A balance check found small differences between the groups in the 12 characteristics (the largest standardized difference was 0.049), so the models control for them.</dd></div>
-          <div><dt>Key Findings</dt><dd>The adjusted instrumental variables estimates indicated increases of 21.8 percentage points in website visits and 2.6 percentage points in purchases among users whose exposure depended on assignment. Conventional comparisons overstated these effects by approximately 72% and 87%, respectively.</dd></div>
-          <div><dt>Limitations</dt><dd>The anonymized variables limited interpretation of individual customer characteristics. The estimates also depend on the instrumental variable assumptions and cover a two-week observation period.</dd></div>
-        </dl>
+            <figcaption>Overlap check: estimated probability of exposure for exposed and unexposed users. The groups overlap, but unexposed users cluster near zero. Select the figure to view it larger.</figcaption>
+          </figure></div>
+          <p class="pd-links"><a href="#work">See the interactive chart</a><a class="gh-proj" data-path="ad-impact-causal-inference" href="#" hidden>View project on GitHub</a></p>
+        </div></div>
       </div>
     </article>
 
-    <!-- 3. Consumer preferences -->
-    <article class="proj feature f3" id="proj-conjoint">
-      <div class="cols">
-        <div class="f3-chart">
-        <figure class="wtp" aria-labelledby="wtp-title">
+    <article class="pc" id="proj-conjoint">
+      <div class="pc-face">
+        <div class="pc-main">
+          <h3 class="pc-title">Understanding Consumer Preferences and Willingness to Pay</h3>
+          <p class="pc-sum">Which iftar platter features drive choice, and what are they worth in rupees?</p>
+          <ul class="pc-tags" aria-label="Tools and methods"><li>Multinomial logit</li><li>Conjoint analysis</li><li>R</li><li>mlogit</li></ul>
+        </div>
+        <div class="pc-side">
+          <p class="pc-find">Fresh juice was worth about <b>PKR 129</b> more than a soft drink.</p>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-conjoint-d"><span class="lbl">View details</span><span class="sr"> for Understanding Consumer Preferences and Willingness to Pay</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="pc-panel" id="proj-conjoint-d">
+        <div class="pd"><div class="pd-in">
+          <p class="pd-ctx">Marketing Models, LUMS. Group project.</p>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Which dish, fried item, drink, number of dates and price make people choose one platter over another?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>A choice-based conjoint survey in Sawtooth, with options chosen through focus groups.</li><li>Each respondent answered 12 questions showing 3 platters: 660 recorded choices across five attributes.</li><li>Multinomial logit models in R, with and without position constants. Dividing each coefficient by the price coefficient gives willingness to pay in rupees.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Price had the strongest influence on choice.</li><li>Samosa was preferred to pakora (+PKR 62), and samosa with pakora more so (+PKR 72).</li><li>The main dish and the number of dates did not significantly change choices.</li><li>Neither position constant was significant at the 5% level.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Turns survey choices into rupee values, so each platter option can be priced against what people will pay.</li><li>Caveats: respondents were mostly students, so results may not generalize. A mixed logit model could show how preferences differ between people.</li></ul></div></div></div><div class="pd-vis two">        <figure class="wtp" aria-labelledby="wtp-title">
           <h4 id="wtp-title">What respondents would pay for each change</h4>
           <p class="wtp-sub">Willingness to pay in rupees (PKR), compared with the baseline option in each group</p>
           <div class="wtp-grp">Main dish, compared with dahi bhallay</div>
@@ -494,128 +468,127 @@ details.more > summary:hover .t { color: var(--plum); }
           <div class="wtp-axis" aria-hidden="true"><span style="left:20.83%">&minus;100</span><span style="left:41.67%">&minus;50</span><span style="left:62.5%">0</span><span style="left:83.33%">+50</span></div>
           <figcaption class="wtp-key">Each value is a model coefficient divided by the price coefficient. Solid markers are statistically significant at the 5% level; hollow markers are not.</figcaption>
         </figure>
-
-          <details class="exhibit">
+                    <details class="exhibit">
             <summary>View the R model output</summary>
             <figure class="fig">
               <img src="images/conjoint-model-output.png" width="1000" height="732" alt="R console output of the multinomial logit model: coefficients for main dish, fried item, drink, dates and price, with price and soft drink strongly significant.">
               <figcaption>Output of the first multinomial logit model (without position constants), from the project report.</figcaption>
             </figure>
-          </details>
-        </div>
+          </details></div>
+          <p class="pd-links"><a class="gh-proj" data-path="conjoint-iftar-platter" href="#" hidden>View project on GitHub</a></p>
+        </div></div>
+      </div>
+    </article>
+  </div>
+</section>
 
-        <div class="f3-text">
-          <p class="proj-meta">Marketing Models, LUMS. Group project.</p>
-          <h3>Understanding Consumer Preferences and Willingness to Pay</h3>
-          <p class="sum">When customers choose a meal bundle, how much are they willing to pay for a preferred dish, a different drink or an additional item?</p>
-          <p class="sum">We designed a choice-based conjoint study around iftar platters to understand how consumers balance product preferences against price. Using 660 recorded choices across five attributes, I estimated multinomial logit models in R to quantify these trade-offs and calculate willingness to pay.</p>
-          <p class="res">Price emerged as the strongest influence on consumer choice. Respondents were willing to pay approximately PKR <b>129</b> more for fresh juice than for a soft drink. We found no statistically significant evidence that the position of an option influenced selection.</p>
-          <p class="tools">Multinomial logit, willingness to pay, R, dplyr and mlogit</p>
-          <p class="plinks"><a class="gh-proj" data-path="conjoint-iftar-platter" href="#" hidden>View Project on GitHub</a></p>
+<section class="block projects selected" aria-labelledby="h-selected" id="selected">
+  <div class="wrap">
+    <h2 class="sec-title" id="h-selected">Selected projects</h2>
+    <article class="pc sm" id="proj-luxury">
+      <div class="pc-face">
+        <div class="pc-main">
+          <h3 class="pc-title">Luxury Consumption and Purchase Intentions After COVID-19</h3>
+          <p class="pc-sum">Did the pandemic push luxury shoppers toward understated style or revenge spending?</p>
+          <ul class="pc-tags" aria-label="Tools and methods"><li>SPSS</li><li>t-tests</li><li>Regression</li><li>MANOVA</li></ul>
         </div>
-
-        <div class="f3-notes">
-          <p><b>Research Question.</b> Which dish, fried item, drink, number of dates and price make people choose one platter over another?</p>
-          <p><b>Dataset.</b> A Sawtooth survey with options chosen through focus groups. Each respondent answered 12 questions, and each question showed 3 platters.</p>
-          <p><b>Methodology.</b> Multinomial logit models in R, with and without alternative-specific constants to test whether the position of a platter changed choices. Coefficients were divided by the price coefficient to express willingness to pay in rupees.</p>
-          <p><b>Key Findings.</b> Neither position constant was significant at the 5% level. Samosa was preferred to pakora, and fresh juice to a soft drink by about PKR 129. The main dish and the number of dates did not significantly change choices.</p>
-          <p><b>Limitations.</b> Because the survey primarily captured student preferences, the findings may not generalize to the wider market. A mixed logit model could further explore how preferences differ across individual consumers.</p>
+        <div class="pc-side">
+          <p class="pc-find">Higher perceived COVID severity meant stronger intent to buy <b>understated luxury</b>.</p>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-luxury-d"><span class="lbl">View details</span><span class="sr"> for Luxury Consumption and Purchase Intentions After COVID-19</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
+      </div>
+      <div class="pc-panel" id="proj-luxury-d">
+        <div class="pd"><div class="pd-in">
+          <p class="pd-ctx">Research experience. Research contributor to a study led by Talalah Khan, LUMS.</p>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Do consumers intend to buy silent (understated) luxury or to engage in revenge consumption after COVID-19?</li><li>Does the answer depend on ethnicity, culture or gender?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Online survey of U.S. adults who had made a luxury purchase of $200 or more in the previous two years. 477 started and 291 usable responses remained.</li><li>I reviewed the literature and supported the SPSS analysis of how perceived severity, cultural values and demographics related to purchase intentions.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Intent to buy in stores (4.33) was significantly stronger than online (3.80).</li><li>Severity was not linked to revenge luxury.</li><li>People high in power distance and masculinity showed higher revenge luxury intent.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Perceived severity shaped what luxury buyers wanted, and stores kept an edge over online.</li><li>Caveats: a young convenience sample, stated intentions rather than purchases, and associations rather than causes.</li></ul></div></div></div>
+          <p class="pd-links"><a class="gh-proj" data-path="luxury-consumption-study" href="#" hidden>View project on GitHub</a></p>
+        </div></div>
       </div>
     </article>
 
-    <!-- More projects -->
-    <h3 class="more-title">More projects</h3>
-    <div class="more-list">
-      <details class="more">
-        <summary><span class="t">Luxury Consumption and Purchase Intentions After COVID-19</span><span class="c">Research Experience. Research contributor to a study led by Talalah Khan, LUMS</span></summary>
-        <div class="more-body">
-          <p class="sum">How did the pandemic influence the way consumers thought about luxury purchases? This study examined whether consumers were more inclined toward understated luxury or increased discretionary spending following pandemic restrictions.</p>
-          <p class="sum">As a research contributor, I reviewed existing literature and supported the statistical analysis of 291 survey responses using SPSS, examining how perceived pandemic severity, cultural values and demographic characteristics related to purchase intentions.</p>
-          <p class="res">Respondents expressed significantly stronger intentions to purchase luxury goods in stores than online, with average scores of <b>4.33</b> and <b>3.80</b>, respectively. Higher perceived pandemic severity was also associated with a greater preference for understated luxury.</p>
-          <p class="tools">SPSS, t-tests, regression, MANOVA</p>
-          <dl class="case">
-            <div><dt>Research Question</dt><dd>Do consumers intend to buy silent luxury or to engage in revenge consumption after COVID-19, and does this depend on ethnicity, culture or gender?</dd></div>
-            <div><dt>Dataset</dt><dd>An online survey of U.S. adults who had made a luxury purchase of $200 or more in the previous two years. 477 people started the survey, and 291 usable responses remained.</dd></div>
-            <div><dt>Key Findings</dt><dd>The more severe people judged COVID-19 to be, the more they intended to buy silent luxury. Severity was not linked to revenge luxury. People high in power distance and masculinity showed higher revenge luxury intent.</dd></div>
-            <div><dt>Limitations</dt><dd>The sample was young and drawn by convenience, the survey measured stated intentions rather than purchases, and the results show associations rather than causes.</dd></div>
-          </dl>
-          <p class="plinks"><a class="gh-proj" data-path="luxury-consumption-study" href="#" hidden>View Project on GitHub</a></p>
+    <article class="pc sm" id="proj-psl">
+      <div class="pc-face">
+        <div class="pc-main">
+          <h3 class="pc-title">Understanding Fan Reactions to the Pakistan Super League Final</h3>
+          <p class="pc-sum">How did fans react on Twitter right after the Pakistan Super League final?</p>
+          <ul class="pc-tags" aria-label="Tools and methods"><li>Python</li><li>TextBlob</li><li>scikit-learn</li><li>MySQL</li><li>Power BI</li></ul>
         </div>
-      </details>
+        <div class="pc-side">
+          <p class="pc-find"><b>41%</b> of 18,087 tweets were positive and 3% negative.</p>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-psl-d"><span class="lbl">View details</span><span class="sr"> for Understanding Fan Reactions to the Pakistan Super League Final</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="pc-panel" id="proj-psl-d">
+        <div class="pd"><div class="pd-in">
+          <p class="pd-ctx">Business Data Management, LUMS. Group project.</p>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Lahore Qalandars had just won the final. How did fans react in the roughly 30 minutes that followed?</li><li>How well can a simple model reproduce automated sentiment labels?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Repaired a corrupted 170 MB export (60,000 rows, 905 columns) with pandas and regex, leaving 19,076 tweets.</li><li>Scored 18,087 tweets with TextBlob and explored location, engagement and word clouds in MySQL, Power BI and Python.</li><li>A 10,020-term bag of words fed KNN and logistic regression models, tested on a held-out 20%.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>7,368 tweets were positive, 10,183 neutral and 536 negative.</li><li>Logistic regression reached 96.7% accuracy and KNN 90.4%.</li><li>Lahore users sent about 15 tweets for every one from Multan, and about 78% came from Android.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>A quick read on fan mood after a big event, and a baseline model to improve on.</li><li>Caveats: TextBlob handles Urdu and Roman Urdu poorly, which likely inflated the neutral share. Negative tweets were rare, so the models struggled to spot them. The data covers one short window after a win.</li></ul></div></div></div>
+          <p class="pd-links"><a class="gh-proj" data-path="social-media-sentiment-analysis" href="#" hidden>View project on GitHub</a></p>
+        </div></div>
+      </div>
+    </article>
 
-      <details class="more">
-        <summary><span class="t">Understanding Fan Reactions to the Pakistan Super League Final</span><span class="c">Business Data Management, LUMS. Group project.</span></summary>
-        <div class="more-body">
-          <p class="sum">Following Lahore Qalandars&rsquo; victory in the Pakistan Super League final, our team examined how fans reacted on Twitter during a roughly 30-minute window after the match.</p>
-          <p class="sum">We repaired a corrupted dataset of about 60,000 rows, analyzed sentiment across 18,087 tweets and developed classification models to investigate patterns in audience reactions and engagement.</p>
-          <p class="res">Approximately <b>41%</b> of tweets were classified as positive, 56% as neutral and 3% as negative. Logistic regression reproduced the automated sentiment labels with <b>96.7%</b> accuracy.</p>
-          <p class="tools">Python, pandas and regex, TextBlob, scikit-learn, MySQL, Power BI</p>
-          <dl class="case">
-            <div><dt>Research Question</dt><dd>How did fans react on Twitter right after the final, and how well can a simple model reproduce automated sentiment labels?</dd></div>
-            <div><dt>Dataset</dt><dd>A 170 MB Twitter export with 60,000 rows and 905 columns, in which blank rows and commas inside tweets had fragmented the file. After repair, 19,076 tweets and 24 fields remained, and 18,087 tweets were scored and modeled.</dd></div>
-            <div><dt>Methodology</dt><dd>We repaired the file with pandas and regex, scored each tweet with TextBlob polarity, and explored location, engagement and word clouds in MySQL, Power BI and Python. A bag of words with 10,020 terms fed KNN and logistic regression models, which we tested on a held-out 20% of the tweets.</dd></div>
-            <div><dt>Key Findings</dt><dd>7,368 tweets were positive, 10,183 neutral and 536 negative. Logistic regression reached 96.7% accuracy and KNN 90.4%. Users in Lahore sent about 15 tweets for every one from Multan, and about 78% of tweets came from Android devices.</dd></div>
-            <div><dt>Limitations</dt><dd>The sentiment labels were generated using TextBlob, which has limited support for Urdu and Roman Urdu. This likely contributed to the high proportion of neutral classifications. The models also struggled to identify negative sentiment consistently because negative tweets represented only a small share of the dataset, and the data covers a single short window after a win.</dd></div>
-          </dl>
-          <p class="plinks"><a class="gh-proj" data-path="social-media-sentiment-analysis" href="#" hidden>View Project on GitHub</a></p>
+    <article class="pc sm" id="proj-honda">
+      <div class="pc-face">
+        <div class="pc-main">
+          <h3 class="pc-title">Evaluating Expansion Strategies Under Uncertainty</h3>
+          <p class="pc-sum">How should a Lahore car dealership invest PKR 700 million: expand, buy or lease a showroom, or save?</p>
+          <ul class="pc-tags" aria-label="Tools and methods"><li>Monte Carlo simulation</li><li>Decision trees</li><li>@RISK</li><li>Excel</li></ul>
         </div>
-      </details>
+        <div class="pc-side">
+          <p class="pc-find">Leasing had the <b>lowest upfront cost</b>.</p>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-honda-d"><span class="lbl">View details</span><span class="sr"> for Evaluating Expansion Strategies Under Uncertainty</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="pc-panel" id="proj-honda-d">
+        <div class="pd"><div class="pd-in">
+          <p class="pd-ctx">Decision Analysis, LUMS. Group project for Honda Ring Road, a dealership in Lahore.</p>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>A one-year-old dealership had PKR 700 million to put to work.</li><li>Options: expand the current site, buy or lease a new showroom, or keep the money in a bank.</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>An influence diagram and decision tree compared expected costs.</li><li>A 1,000-run Monte Carlo simulation in Palisade @RISK drew the yearly rent increase from 2%, 3% and 5%. Sensitivity analysis moved each rent input 25% either way.</li><li>Costs came from the owner for the current site, averaged property and rent listings for the new location, and a savings rate of about 6%.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>In 90% of simulations, yearly rent fell between PKR 6.14 million and PKR 6.26 million.</li><li>The ranking of the options held across the whole tested range.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Management gets a cost ranking that stays stable as rent assumptions move.</li><li>Caveat: the analysis covers initial spend and rent only. A long-term call also needs revenue, property appreciation, operating costs and the time value of money.</li></ul></div></div></div>
+          <p class="pd-links"><a class="gh-proj" data-path="investment-risk-monte-carlo" href="#" hidden>View project on GitHub</a></p>
+        </div></div>
+      </div>
+    </article>
 
-      <details class="more">
-        <summary><span class="t">Evaluating Expansion Strategies Under Uncertainty</span><span class="c">Decision Analysis, LUMS. Group project.</span></summary>
-        <div class="more-body">
-          <p class="sum">Honda Ring Road, an automotive dealership in Lahore, was evaluating how to allocate PKR 700 million in available funds. Management was considering expanding its existing facility, purchasing or leasing a new showroom, or retaining the funds as a financial investment.</p>
-          <p class="sum">Our team developed a decision model using Palisade @RISK to compare these alternatives under uncertainty. We conducted 1,000 Monte Carlo simulations and sensitivity analyses to examine how changes in rental costs could influence the investment decision.</p>
-          <p class="res">Leasing required the lowest initial expenditure among the expansion options. In 90% of simulations, projected annual rent fell between PKR <b>6.14 million</b> and PKR <b>6.26 million</b>.</p>
-          <p class="tools">Monte Carlo simulation, decision trees, Palisade @RISK, Excel</p>
-          <dl class="case">
-            <div><dt>Research Question</dt><dd>Where should a one-year-old dealership put PKR 700 million: expand at its current site, buy or rent a new showroom, or keep the money in a bank?</dd></div>
-            <div><dt>Dataset</dt><dd>Costs came from the owner for the current site, averaged property and rent listings for the new location, and a standard savings rate of about 6%.</dd></div>
-            <div><dt>Methodology</dt><dd>An influence diagram and decision tree compared expected costs. A 1,000-iteration Monte Carlo simulation drew the yearly rent increase from a triangular distribution of 2%, 3% and 5%, and sensitivity analysis varied each rent input by 25% in either direction.</dd></div>
-            <div><dt>Key Findings</dt><dd>The ranking of the options did not change anywhere in the tested range.</dd></div>
-            <div><dt>Limitations</dt><dd>The analysis focused on initial expenditure and rental uncertainty. A longer-term investment assessment would also need to account for projected revenues, property appreciation, operating expenses and the time value of money. Comparing one year of rent with the purchase price of a property cannot establish which option is financially superior over the long term.</dd></div>
-          </dl>
-          <p class="plinks"><a class="gh-proj" data-path="investment-risk-monte-carlo" href="#" hidden>View Project on GitHub</a></p>
+    <article class="pc sm" id="proj-staffing">
+      <div class="pc-face">
+        <div class="pc-main">
+          <h3 class="pc-title">Workforce Planning and Cost Optimization</h3>
+          <p class="pc-sum">Staffing a printing company's seven roles at minimum payroll, with a weekly day off for everyone.</p>
+          <ul class="pc-tags" aria-label="Tools and methods"><li>Excel Solver</li><li>Integer programming</li></ul>
         </div>
-      </details>
+        <div class="pc-side">
+          <p class="pc-find">Result: <b>23 employees</b>, PKR 485,500 a month.</p>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-staffing-d"><span class="lbl">View details</span><span class="sr"> for Workforce Planning and Cost Optimization</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="pc-panel" id="proj-staffing-d">
+        <div class="pd"><div class="pd-in">
+          <p class="pd-ctx">Introduction to Management Science, LUMS. Group project.</p>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Every role had to be covered every day, with each worker getting one day off, at the lowest payroll.</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Integer programming in Excel Solver. The decision variables were the number of employees taking each weekly day off.</li><li>The objective was minimum total payroll, subject to minimum daily staffing for each role.</li><li>The owner of a small printing company shared roles, pay and the minimum workers needed on duty. Employees who can cover other roles were accounted for.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Four machine operators, five ink workers, five paper workers, two each in procurement, security and as helpers, and three foremen.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>A ready staffing plan that meets daily coverage at minimum payroll.</li><li>Caveats: roles were solved one at a time, and the plan has no allowance for sick days, leave or busy days.</li></ul></div></div></div>
+          <p class="pd-links"><a class="gh-proj" data-path="staffing-optimization" href="#" hidden>View project on GitHub</a></p>
+        </div></div>
+      </div>
+    </article>
 
-      <details class="more">
-        <summary><span class="t">Workforce Planning and Cost Optimization</span><span class="c">Introduction to Management Science, LUMS. Group project.</span></summary>
-        <div class="more-body">
-          <p class="sum">A printing company needed to maintain daily staffing coverage across seven operational roles while controlling labor costs and ensuring that every employee received a weekly day off.</p>
-          <p class="sum">Our team developed integer programming models in Excel Solver to determine the minimum staffing requirements for each role, accounting for daily coverage constraints, compensation and the ability of certain employees to substitute across roles.</p>
-          <p class="res">The proposed staffing plan required <b>23 employees</b> across seven roles, with an estimated monthly payroll of <b>PKR 485,500</b>.</p>
-          <p class="tools">Excel Solver, linear programming, integer programming</p>
-          <dl class="case">
-            <div><dt>Research Question</dt><dd>What is the minimum-cost crew that keeps every role covered every day of the week while each worker gets one day off?</dd></div>
-            <div><dt>Dataset</dt><dd>The owner of a small printing company shared roles, pay and the minimum number of workers needed on duty for each job.</dd></div>
-            <div><dt>Methodology</dt><dd>We formulated the scheduling problem using integer decision variables representing the number of employees assigned each weekly day off. The objective was to minimize total payroll while satisfying minimum daily staffing requirements.</dd></div>
-            <div><dt>Key Findings</dt><dd>Four machine operators, five ink workers, five paper workers, two each in procurement, security and as helpers, and three foremen, for 23 employees in total.</dd></div>
-            <div><dt>Limitations</dt><dd>Roles were solved one at a time. The plan is sized for minimum coverage, with no allowance for sick days, leave or unusually busy days.</dd></div>
-          </dl>
-          <p class="plinks"><a class="gh-proj" data-path="staffing-optimization" href="#" hidden>View Project on GitHub</a></p>
+    <article class="pc sm" id="proj-nishat">
+      <div class="pc-face">
+        <div class="pc-main">
+          <h3 class="pc-title">Optimizing Delivery Routes for Nishat Linen</h3>
+          <p class="pc-sum">Routing three trucks from one warehouse to 11 Karachi branches over the shortest distance.</p>
+          <ul class="pc-tags" aria-label="Tools and methods"><li>Savings matrix</li><li>Vehicle routing</li><li>Excel</li></ul>
         </div>
-      </details>
-
-      <details class="more">
-        <summary><span class="t">Optimizing Delivery Routes for Nishat Linen</span><span class="c">Supply Chain Management, LUMS. Group project.</span></summary>
-        <div class="more-body">
-          <p class="sum">Nishat Linen distributes inventory from a central warehouse to 11 retail branches across Karachi using three delivery trucks. Our objective was to determine how orders should be allocated across vehicles and how delivery stops should be sequenced to minimize travel distance.</p>
-          <p class="sum">We applied the savings matrix method to group deliveries within vehicle capacity constraints and compared four routing algorithms to identify the most efficient delivery sequence.</p>
-          <p class="res">Farthest insertion produced the shortest combined route among the four methods tested, reducing estimated travel distance by approximately <b>2%</b> compared with nearest neighbor while keeping vehicle capacity utilization between 96% and 97%.</p>
-          <p class="tools">Savings matrix, vehicle routing, route heuristics, Excel</p>
-          <dl class="case">
-            <div><dt>Research Question</dt><dd>Which branches should share a truck, and in what order should each truck stop, to keep total travel distance low?</dd></div>
-            <div><dt>Dataset</dt><dd>Coordinates for the warehouse and 11 branches from Google Maps, and each branch&rsquo;s order size in kilograms.</dd></div>
-            <div><dt>Methodology</dt><dd>We built a distance matrix and a savings matrix, which shows how much distance two branches save by sharing a trip. Branch pairs were merged from the largest saving downward while each truck stayed under 1,100 kg. We then sequenced the stops with farthest insertion, nearest insertion, nearest neighbor and sweep.</dd></div>
-            <div><dt>Key Findings</dt><dd>Truck 1 serves branches 4, 6, 7, 8 and 9, truck 2 serves 1, 2 and 3, and truck 3 serves 5, 10 and 11. Compared with farthest insertion, nearest insertion was about 0.3% longer, sweep about 2.0% longer and nearest neighbor about 2.3% longer. Distances were computed from map coordinates, so these comparisons are relative rather than in kilometers.</dd></div>
-            <div><dt>Limitations</dt><dd>Straight-line distances ignore roads and traffic. Grouping and sequencing are heuristics, so the plan is not proven optimal. Truck loads sit close to capacity, so growth in orders would require another vehicle.</dd></div>
-          </dl>
-          <p class="plinks"><a class="gh-proj" data-path="supply-chain-routing" href="#" hidden>View Project on GitHub</a></p>
+        <div class="pc-side">
+          <p class="pc-find">Farthest insertion gave the shortest route, <b>about 2%</b> under nearest neighbor.</p>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-nishat-d"><span class="lbl">View details</span><span class="sr"> for Optimizing Delivery Routes for Nishat Linen</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-      </details>
-    </div>
+      </div>
+      <div class="pc-panel" id="proj-nishat-d">
+        <div class="pd"><div class="pd-in">
+          <p class="pd-ctx">Supply Chain Management, LUMS. Group project.</p>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Which branches should share a truck, and in what order should each truck stop, to keep total travel distance low?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Coordinates for the warehouse and 11 branches came from Google Maps, with each branch's order size in kilograms.</li><li>A savings matrix merged branch pairs from the largest saving down, keeping each truck under 1,100 kg.</li><li>Stops were sequenced with four methods: farthest insertion, nearest insertion, nearest neighbor and sweep.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Truck 1 serves branches 4, 6, 7, 8 and 9. Truck 2 serves 1, 2 and 3. Truck 3 serves 5, 10 and 11.</li><li>Against farthest insertion, nearest insertion was about 0.3% longer, sweep 2.0% and nearest neighbor 2.3%.</li><li>Distances come from map coordinates, so comparisons are relative rather than in kilometers.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>A concrete route plan with trucks running at 96% to 97% of capacity.</li><li>Caveats: straight-line distances ignore roads and traffic, the heuristics are not proven optimal, and more orders would need another vehicle.</li></ul></div></div></div>
+          <p class="pd-links"><a class="gh-proj" data-path="supply-chain-routing" href="#" hidden>View project on GitHub</a></p>
+        </div></div>
+      </div>
+    </article>
   </div>
 </section>
 </div>
@@ -866,6 +839,36 @@ var CONFIG = { github: "MahnoorA", repo: "Projects" };
   }
   tabs.forEach(function (b) { b.addEventListener("click", function () { draw(b.dataset.set); }); });
   draw("visits");
+
+  /* project cards: expandable details */
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".pc"));
+  var cardBtns = cards.map(function (c) { return c.querySelector(".pc-btn"); });
+  function setCard(card, open) {
+    var b = card.querySelector(".pc-btn");
+    card.classList.toggle("open", open);
+    b.setAttribute("aria-expanded", String(open));
+    b.querySelector(".lbl").textContent = open ? "Hide details" : "View details";
+  }
+  cards.forEach(function (c) {
+    c.querySelector(".pc-btn").addEventListener("click", function () { setCard(c, !c.classList.contains("open")); });
+  });
+  cardBtns.forEach(function (b, i) {
+    b.addEventListener("keydown", function (e) {
+      var to = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? cardBtns.length - 1 : null;
+      if (to === null || to < 0 || to >= cardBtns.length) return;
+      e.preventDefault(); cardBtns[to].focus();
+    });
+  });
+  function openFromHash() {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el && el.classList.contains("pc")) setCard(el, true);
+  }
+  window.addEventListener("hashchange", openFromHash);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#proj-"]');
+    if (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) setCard(t, true); }
+  });
+  openFromHash();
 
   /* github links appear once CONFIG.github is set */
   if (CONFIG.github) {
