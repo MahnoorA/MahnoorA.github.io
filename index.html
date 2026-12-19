@@ -107,7 +107,7 @@ section[id], div[id] { scroll-margin-top: 4rem; }
 .seg button { background: none; border: 0; padding: 0.35rem 0; margin-bottom: -1px; border-bottom: 2px solid transparent; cursor: pointer; font-size: 0.975rem; color: var(--muted); }
 .seg button:hover { color: var(--ink); }
 .seg button[aria-pressed="true"] { color: var(--ink); font-weight: 500; border-bottom-color: var(--plum); }
-.takeaway { margin-top: 1.25rem; padding-left: 1rem; border-left: 2px solid var(--plum); }
+.takeaway { margin-top: 1.25rem; padding-left: 1rem; border-left: 2px solid var(--plum); font-size: 1.15rem; line-height: 1.4; }
 .chart-body { grid-column: 7 / span 6; }
 .ladder { list-style: none; margin: 0; padding: 0; }
 .rung { display: grid; grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr); gap: 0.25rem 1rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--line); }
@@ -368,7 +368,7 @@ details.more > summary:hover .t { color: var(--plum); }
     <h2 id="h-research">Featured research</h2>
     <div class="cols">
       <div class="research-intro">
-        <h3 id="chart-title">How much does advertising increase website visits?</h3>
+        <h3 id="chart-title">How much do ads increase visits?</h3>
         <p class="chart-sub" id="chart-sub"></p>
         <div class="seg" role="group" aria-label="Outcome">
           <button type="button" data-set="visits" aria-pressed="true">Visits</button>
@@ -379,11 +379,11 @@ details.more > summary:hover .t { color: var(--plum); }
       <div class="chart-body">
         <ul class="ladder" id="ladder" aria-label="Estimated increase by method"></ul>
         <div class="legend" aria-hidden="true">
-          <span class="lg-base">Up to the experimental estimate</span>
+          <span class="lg-base">Experimental effect</span>
           <span class="lg-over">Overestimate</span>
-          <span class="lg-ref">Dashed line: experimental estimate</span>
+          <span class="lg-ref">Dashed line: experiment</span>
         </div>
-        <p class="key">Values are percentage-point increases. The shaded portion shows how much each method overestimates the experimentally derived effect.</p>
+        <p class="key">Increase in percentage points. Data: 2.1M-user ad experiment.</p>
         <p class="chart-link"><a href="#proj-ads">Explore the Project</a></p>
       </div>
     </div>
@@ -810,31 +810,31 @@ var CONFIG = { github: "MahnoorA", repo: "Projects" };
   /* ladder chart: every value is from the Criteo uplift experiment, 2.1M-user sample */
   var SETS = {
     visits: {
-      title: "How much does advertising increase website visits?",
-      sub: "How much of the increase in website visits can actually be attributed to advertising? I compared six estimation methods using data from a randomized experiment involving 2.1 million users.",
+      title: "How much do ads increase visits?",
+      sub: "Six methods, one randomized experiment.",
       max: 47, ref: 21.79,
       rows: [
-        ["Conventional comparison, viewers vs. controls", 37.42, "naive"],
-        ["Propensity-score strata", 28.91, "obs"],
-        ["Regression on 12 user traits", 25.51, "obs"],
-        ["Inverse-probability weighting", 24.94, "obs"],
-        ["Random assignment as instrument", 21.79, "iv"],
-        ["Same estimate on all 14M users", 21.5, "check"]
+        ["Simple comparison", 37.42, "naive"],
+        ["Propensity strata", 28.91, "obs"],
+        ["Regression", 25.51, "obs"],
+        ["Weighting", 24.94, "obs"],
+        ["Experimental estimate", 21.79, "iv"],
+        ["Check: all 14M users", 21.5, "check"]
       ],
       noun: "visits"
     },
     conversions: {
-      title: "How much does advertising increase purchase probability?",
-      sub: "How much of the increase in purchases can actually be attributed to advertising? I compared five estimation methods on the same experiment of 2.1 million users.",
+      title: "How much do ads increase purchases?",
+      sub: "Five methods, same experiment.",
       max: 6.2, ref: 2.638,
       rows: [
-        ["Conventional comparison, viewers vs. controls", 4.942, "naive"],
-        ["Propensity-score strata", 4.573, "obs"],
-        ["Inverse-probability weighting", 4.026, "obs"],
-        ["Regression on 12 user traits", 3.524, "obs"],
-        ["Random assignment as instrument", 2.638, "iv"]
+        ["Simple comparison", 4.942, "naive"],
+        ["Propensity strata", 4.573, "obs"],
+        ["Weighting", 4.026, "obs"],
+        ["Regression", 3.524, "obs"],
+        ["Experimental estimate", 2.638, "iv"]
       ],
-      noun: "purchase probability"
+      noun: "purchases"
     }
   };
   var ladder = document.getElementById("ladder");
@@ -861,9 +861,7 @@ var CONFIG = { github: "MahnoorA", repo: "Projects" };
     ladder.innerHTML = html;
     title.textContent = s.title;
     sub.textContent = s.sub;
-    var lo = Math.min.apply(null, obs), hi = Math.max.apply(null, obs);
-    take.textContent = "The conventional comparison overstates the increase in " + s.noun + " by " + pct(naive, s.ref) +
-      "%. Methods that adjust for observed user characteristics still overstate it by " + pct(lo, s.ref) + "% to " + pct(hi, s.ref) + "%.";
+    take.textContent = "A simple comparison overstates the effect on " + s.noun + " by " + pct(naive, s.ref) + "%.";
     tabs.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === key)); });
   }
   tabs.forEach(function (b) { b.addEventListener("click", function () { draw(b.dataset.set); }); });
