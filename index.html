@@ -98,22 +98,16 @@ section[id], div[id] { scroll-margin-top: 4rem; }
 
 /* projects: cards with expandable details */
 .projects .sec-title { margin-bottom: 0.5rem; }
-.pc { border-top: 1px solid var(--line); padding-block: clamp(1.75rem, 4vw, 2.5rem); scroll-margin-top: 4.5rem; }
-.pc-face { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1.25rem, 3vw, 2.5rem); row-gap: 1.5rem; align-items: start; }
-.pc-main { grid-column: 1 / span 7; }
-.pc-side { grid-column: 9 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+.pc { border-top: 1px solid var(--line); padding-block: clamp(1.4rem, 3.2vw, 2rem); scroll-margin-top: 4.5rem; }
 .pc-title { font-size: clamp(1.5rem, 2.4vw, 1.85rem); }
 .pc.sm .pc-title { font-size: 1.3rem; }
-.pc-sum { margin-top: 0.75rem; max-width: 34rem; }
+.pc-sum { margin-top: 0.75rem; max-width: 42rem; }
 .pc.sm .pc-sum { font-size: 0.975rem; margin-top: 0.5rem; }
 .pc-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.1rem 0 0; padding: 0; }
 .pc-tags li { font-size: 0.8rem; line-height: 1; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0.35rem 0.6rem; }
-.pc-find { margin: 0; padding-left: 1rem; border-left: 2px solid var(--olive); font-size: 1.05rem; line-height: 1.45; }
-.pc.sm .pc-find { font-size: 1rem; }
-.pc-find b { font-weight: 500; }
-.pc-btn { display: none; align-items: center; gap: 0.5rem; background: none; border: 0; padding: 0.35rem 0; cursor: pointer; font-size: 0.95rem; color: var(--ink); }
+.pc-btn { display: none; align-items: center; gap: 0.5rem; background: none; border: 0; padding: 0.35rem 0; margin-top: 0.75rem; cursor: pointer; font: inherit; font-size: 0.95rem; font-weight: 500; color: var(--plum); }
 .js .pc-btn { display: inline-flex; }
-.pc-btn:hover { color: var(--plum); }
+.pc-btn:hover .lbl { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .pc-btn .chev { color: var(--plum); transition: transform 0.3s ease; }
 .pc-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
 
@@ -248,7 +242,7 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 @media (max-width: 960px) {
   .portrait { max-width: 19.8rem; width: auto; justify-self: stretch; }
   .hero .cols { align-items: start; }
-  .hero-text, .portrait, .pc-main, .pc-side, .edu-col, .skills, .contact-text, .contact-links { grid-column: 1 / -1; }
+  .hero-text, .portrait, .edu-col, .skills, .contact-text, .contact-links { grid-column: 1 / -1; }
   .pd-split, .pd-vis.two { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
@@ -318,15 +312,10 @@ details.more-info[open] .chev { transform: rotate(180deg); }
     <h2 class="sec-title" id="h-projects">Featured projects</h2>
     <article class="pc" id="proj-price">
       <div class="pc-face">
-        <div class="pc-main">
           <h3 class="pc-title">AI-Powered Retail Price Intelligence</h3>
-          <p class="pc-sum">A multi-agent AI system that compares prices across six U.S. retailers, however each one lists the product.</p>
+          <p class="pc-sum">A multi-agent AI system that identifies matching products and compares prices across six U.S. retailers.</p>
           <ul class="pc-tags" aria-label="Tools and methods"><li>LangGraph</li><li>ReAct agents</li><li>RAG</li><li>MCP</li><li>Python</li></ul>
-        </div>
-        <div class="pc-side">
-          <p class="pc-find">Product matching accuracy rose from <b>82.6%</b> to <b>96.5%</b>.</p>
-          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-price-d"><span class="lbl">View details</span><span class="sr"> for AI-Powered Retail Price Intelligence</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-price-d"><span class="lbl">View project</span><span class="sr"> for AI-Powered Retail Price Intelligence</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="pc-panel" id="proj-price-d">
         <div class="pd"><div class="pd-in">
@@ -342,20 +331,15 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 
     <article class="pc" id="proj-ads">
       <div class="pc-face">
-        <div class="pc-main">
           <h3 class="pc-title">Measuring the Causal Impact of Digital Advertising</h3>
-          <p class="pc-sum">Testing how well six methods measure advertising's true effect, benchmarked against a 2.1M-user randomized experiment.</p>
+          <p class="pc-sum">Evaluating six causal inference methods against a randomized advertising experiment involving 2.1 million users.</p>
           <ul class="pc-tags" aria-label="Tools and methods"><li>Instrumental variables</li><li>Propensity scores</li><li>Python</li><li>statsmodels</li></ul>
-        </div>
-        <div class="pc-side">
-          <p class="pc-find">A simple comparison overstated the effect on visits by <b>72%</b>.</p>
-          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-ads-d"><span class="lbl">View details</span><span class="sr"> for Measuring the Causal Impact of Digital Advertising</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-ads-d"><span class="lbl">View project</span><span class="sr"> for Measuring the Causal Impact of Digital Advertising</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="pc-panel" id="proj-ads-d">
         <div class="pd"><div class="pd-in">
           <p class="pd-ctx">Causal Analytics, University of Rochester. Team of four.</p>
-          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>People who see an ad may already be more likely to visit, so a simple comparison credits the ad for visits it did not cause.</li><li>How close can methods that need no experiment get to the experimental answer?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Criteo Uplift data: nearly 14 million users with random treatment assignment, actual ad exposure, and later visits and purchases. We used a random 15% sample.</li><li>Compared regression adjustment, inverse probability weighting and propensity score stratification against an instrumental variables estimate built on random assignment.</li><li>A balance check on 12 anonymized user traits found small gaps. The largest standardized difference was 0.049.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>The instrumental variables estimate was +21.8 percentage points in visits and +2.6 in purchases, for users whose exposure depended on assignment.</li><li>The simple comparison overstated purchases by 87%.</li><li>Adjusting for user traits narrowed the gap but still overshot visits by 14% to 33%.</li><li>The full 14 million users gave 21.5, close to the 21.8 estimate.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Without an experiment, even adjusted estimates can overstate what advertising delivers.</li><li>Caveats: anonymized variables limit interpretation, the estimates rest on instrumental variable assumptions, and the data covers two weeks.</li></ul></div></div></div><div class="pd-vis"><figure class="fig">
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>People who see an ad may already be more likely to visit, so a simple comparison credits the ad for visits it did not cause.</li><li>How close can methods that need no experiment get to the experimental answer?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Criteo Uplift data: nearly 14 million users with random treatment assignment, actual ad exposure, and later visits and purchases. We used a random 15% sample, about 2.1 million users.</li><li>Compared regression adjustment, inverse probability weighting and propensity score stratification against an instrumental variables estimate built on random assignment.</li><li>A balance check on 12 anonymized user traits found small gaps. The largest standardized difference was 0.049.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>The instrumental variables estimate was +21.8 percentage points in visits and +2.6 in purchases, for users whose exposure depended on assignment.</li><li>The simple comparison overstated the effect by 72% on visits and 87% on purchases.</li><li>Adjusting for user traits narrowed the gap but still overshot visits by 14% to 33%.</li><li>The full 14 million users gave 21.5, close to the 21.8 estimate.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Without an experiment, even adjusted estimates can overstate what advertising delivers.</li><li>Caveats: anonymized variables limit interpretation, the estimates rest on instrumental variable assumptions, and the data covers two weeks.</li></ul></div></div></div><div class="pd-vis"><figure class="fig">
             <div class="fig-scroll" tabindex="0" role="region" aria-label="Estimates chart, scrollable"><img src="images/ad-estimates.png" width="1600" height="524" alt="Dot-and-whisker chart of seven estimates of advertising's effect on website visits and on conversion, in percentage points. Conventional comparisons are highest, regression, inverse-probability weighting and propensity-score stratification fall in between, and the instrumental-variable estimate adjusted for the 12 user characteristics is lowest, at about 21.8 for visits and 2.6 for conversion."></div>
             <figcaption>Estimated effect of ads on visits (left) and conversion (right), in percentage points. Bars are 95% confidence intervals and the dashed line is the adjusted instrumental variables estimate.</figcaption>
           </figure>
@@ -370,20 +354,15 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 
     <article class="pc" id="proj-conjoint">
       <div class="pc-face">
-        <div class="pc-main">
           <h3 class="pc-title">Understanding Consumer Preferences and Willingness to Pay</h3>
-          <p class="pc-sum">Which iftar platter features drive choice, and what are they worth in rupees?</p>
+          <p class="pc-sum">Analyzing consumer trade-offs and willingness to pay to inform product configuration and pricing decisions.</p>
           <ul class="pc-tags" aria-label="Tools and methods"><li>Multinomial logit</li><li>Conjoint analysis</li><li>R</li><li>mlogit</li></ul>
-        </div>
-        <div class="pc-side">
-          <p class="pc-find">Fresh juice was worth about <b>PKR 129</b> more than a soft drink.</p>
-          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-conjoint-d"><span class="lbl">View details</span><span class="sr"> for Understanding Consumer Preferences and Willingness to Pay</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-conjoint-d"><span class="lbl">View project</span><span class="sr"> for Understanding Consumer Preferences and Willingness to Pay</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="pc-panel" id="proj-conjoint-d">
         <div class="pd"><div class="pd-in">
           <p class="pd-ctx">Marketing Models, LUMS. Group project.</p>
-          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Which dish, fried item, drink, number of dates and price make people choose one platter over another?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>A choice-based conjoint survey in Sawtooth, with options chosen through focus groups.</li><li>Each respondent answered 12 questions showing 3 platters: 660 recorded choices across five attributes.</li><li>Multinomial logit models in R, with and without position constants. Dividing each coefficient by the price coefficient gives willingness to pay in rupees.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Price had the strongest influence on choice.</li><li>Samosa was preferred to pakora (+PKR 62), and samosa with pakora more so (+PKR 72).</li><li>The main dish and the number of dates did not significantly change choices.</li><li>Neither position constant was significant at the 5% level.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Turns survey choices into rupee values, so each platter option can be priced against what people will pay.</li><li>Caveats: respondents were mostly students, so results may not generalize. A mixed logit model could show how preferences differ between people.</li></ul></div></div></div><div class="pd-vis two">        <figure class="wtp" aria-labelledby="wtp-title">
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Which dish, fried item, drink, number of dates and price make people choose one platter over another?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>A choice-based conjoint survey in Sawtooth, with options chosen through focus groups.</li><li>Each respondent answered 12 questions showing 3 platters: 660 recorded choices across five attributes.</li><li>Multinomial logit models in R, with and without position constants. Dividing each coefficient by the price coefficient gives willingness to pay in rupees.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Price had the strongest influence on choice.</li><li>Fresh juice was worth about PKR 129 more than a soft drink and PKR 61 more than a milkshake.</li><li>Samosa was preferred to pakora (+PKR 62), and samosa with pakora more so (+PKR 72).</li><li>The main dish and the number of dates did not significantly change choices.</li><li>Neither position constant was significant at the 5% level.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Turns survey choices into rupee values, so each platter option can be priced against what people will pay.</li><li>Caveats: respondents were mostly students, so results may not generalize. A mixed logit model could show how preferences differ between people.</li></ul></div></div></div><div class="pd-vis two">        <figure class="wtp" aria-labelledby="wtp-title">
           <h4 id="wtp-title">What respondents would pay for each change</h4>
           <p class="wtp-sub">Willingness to pay in rupees (PKR), compared with the baseline option in each group</p>
           <div class="wtp-grp">Main dish, compared with dahi bhallay</div>
@@ -427,20 +406,15 @@ details.more-info[open] .chev { transform: rotate(180deg); }
     <h2 class="sec-title" id="h-selected">Other projects</h2>
     <article class="pc sm" id="proj-luxury">
       <div class="pc-face">
-        <div class="pc-main">
           <h3 class="pc-title">Luxury Consumption and Purchase Intentions After COVID-19</h3>
-          <p class="pc-sum">Did the pandemic push luxury shoppers toward understated style or revenge spending?</p>
+          <p class="pc-sum">Examining whether the pandemic pushed luxury consumers toward understated style or revenge spending.</p>
           <ul class="pc-tags" aria-label="Tools and methods"><li>SPSS</li><li>t-tests</li><li>Regression</li><li>MANOVA</li></ul>
-        </div>
-        <div class="pc-side">
-          <p class="pc-find">Higher perceived COVID severity meant stronger intent to buy <b>understated luxury</b>.</p>
-          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-luxury-d"><span class="lbl">View details</span><span class="sr"> for Luxury Consumption and Purchase Intentions After COVID-19</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-luxury-d"><span class="lbl">View project</span><span class="sr"> for Luxury Consumption and Purchase Intentions After COVID-19</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="pc-panel" id="proj-luxury-d">
         <div class="pd"><div class="pd-in">
           <p class="pd-ctx">Research experience. Research contributor to a study led by Talalah Khan, LUMS.</p>
-          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Do consumers intend to buy silent (understated) luxury or to engage in revenge consumption after COVID-19?</li><li>Does the answer depend on ethnicity, culture or gender?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Online survey of U.S. adults who had made a luxury purchase of $200 or more in the previous two years. 477 started and 291 usable responses remained.</li><li>I reviewed the literature and supported the SPSS analysis of how perceived severity, cultural values and demographics related to purchase intentions.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Intent to buy in stores (4.33) was significantly stronger than online (3.80).</li><li>Severity was not linked to revenge luxury.</li><li>People high in power distance and masculinity showed higher revenge luxury intent.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Perceived severity shaped what luxury buyers wanted, and stores kept an edge over online.</li><li>Caveats: a young convenience sample, stated intentions rather than purchases, and associations rather than causes.</li></ul></div></div></div>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Do consumers intend to buy silent (understated) luxury or to engage in revenge consumption after COVID-19?</li><li>Does the answer depend on ethnicity, culture or gender?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Online survey of U.S. adults who had made a luxury purchase of $200 or more in the previous two years. 477 started and 291 usable responses remained.</li><li>I reviewed the literature and supported the SPSS analysis of how perceived severity, cultural values and demographics related to purchase intentions.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Higher perceived COVID severity went with stronger intent to buy understated luxury.</li><li>Intent to buy in stores (4.33) was significantly stronger than online (3.80).</li><li>Severity was not linked to revenge luxury.</li><li>People high in power distance and masculinity showed higher revenge luxury intent.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Perceived severity shaped what luxury buyers wanted, and stores kept an edge over online.</li><li>Caveats: a young convenience sample, stated intentions rather than purchases, and associations rather than causes.</li></ul></div></div></div>
           <p class="pd-links"><a class="gh-proj" data-path="luxury-consumption-study" href="#" hidden>View project on GitHub</a></p>
         </div></div>
       </div>
@@ -448,20 +422,15 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 
     <article class="pc sm" id="proj-psl">
       <div class="pc-face">
-        <div class="pc-main">
           <h3 class="pc-title">Understanding Fan Reactions to the Pakistan Super League Final</h3>
-          <p class="pc-sum">How did fans react on Twitter right after the Pakistan Super League final?</p>
+          <p class="pc-sum">Analyzing fan sentiment on Twitter right after the Pakistan Super League final.</p>
           <ul class="pc-tags" aria-label="Tools and methods"><li>Python</li><li>TextBlob</li><li>scikit-learn</li><li>MySQL</li><li>Power BI</li></ul>
-        </div>
-        <div class="pc-side">
-          <p class="pc-find"><b>41%</b> of 18,087 tweets were positive and 3% negative.</p>
-          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-psl-d"><span class="lbl">View details</span><span class="sr"> for Understanding Fan Reactions to the Pakistan Super League Final</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-psl-d"><span class="lbl">View project</span><span class="sr"> for Understanding Fan Reactions to the Pakistan Super League Final</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="pc-panel" id="proj-psl-d">
         <div class="pd"><div class="pd-in">
           <p class="pd-ctx">Business Data Management, LUMS. Group project.</p>
-          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Lahore Qalandars had just won the final. How did fans react in the roughly 30 minutes that followed?</li><li>How well can a simple model reproduce automated sentiment labels?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Repaired a corrupted 170 MB export (60,000 rows, 905 columns) with pandas and regex, leaving 19,076 tweets.</li><li>Scored 18,087 tweets with TextBlob and explored location, engagement and word clouds in MySQL, Power BI and Python.</li><li>A 10,020-term bag of words fed KNN and logistic regression models, tested on a held-out 20%.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>7,368 tweets were positive, 10,183 neutral and 536 negative.</li><li>Logistic regression reached 96.7% accuracy and KNN 90.4%.</li><li>Lahore users sent about 15 tweets for every one from Multan, and about 78% came from Android.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>A quick read on fan mood after a big event, and a baseline model to improve on.</li><li>Caveats: TextBlob handles Urdu and Roman Urdu poorly, which likely inflated the neutral share. Negative tweets were rare, so the models struggled to spot them. The data covers one short window after a win.</li></ul></div></div></div>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Lahore Qalandars had just won the final. How did fans react in the roughly 30 minutes that followed?</li><li>How well can a simple model reproduce automated sentiment labels?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Repaired a corrupted 170 MB export (60,000 rows, 905 columns) with pandas and regex, leaving 19,076 tweets.</li><li>Scored 18,087 tweets with TextBlob and explored location, engagement and word clouds in MySQL, Power BI and Python.</li><li>A 10,020-term bag of words fed KNN and logistic regression models, tested on a held-out 20%.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Of 18,087 tweets, 7,368 (41%) were positive, 10,183 neutral and 536 (3%) negative.</li><li>Logistic regression reached 96.7% accuracy and KNN 90.4%.</li><li>Lahore users sent about 15 tweets for every one from Multan, and about 78% came from Android.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>A quick read on fan mood after a big event, and a baseline model to improve on.</li><li>Caveats: TextBlob handles Urdu and Roman Urdu poorly, which likely inflated the neutral share. Negative tweets were rare, so the models struggled to spot them. The data covers one short window after a win.</li></ul></div></div></div>
           <p class="pd-links"><a class="gh-proj" data-path="social-media-sentiment-analysis" href="#" hidden>View project on GitHub</a></p>
         </div></div>
       </div>
@@ -469,20 +438,15 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 
     <article class="pc sm" id="proj-honda">
       <div class="pc-face">
-        <div class="pc-main">
           <h3 class="pc-title">Evaluating Expansion Strategies Under Uncertainty</h3>
-          <p class="pc-sum">How should a Lahore car dealership invest PKR 700 million: expand, buy or lease a showroom, or save?</p>
+          <p class="pc-sum">Comparing options for a Lahore car dealership with PKR 700 million to invest: expand, buy or lease a showroom, or save.</p>
           <ul class="pc-tags" aria-label="Tools and methods"><li>Monte Carlo simulation</li><li>Decision trees</li><li>@RISK</li><li>Excel</li></ul>
-        </div>
-        <div class="pc-side">
-          <p class="pc-find">Leasing had the <b>lowest upfront cost</b>.</p>
-          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-honda-d"><span class="lbl">View details</span><span class="sr"> for Evaluating Expansion Strategies Under Uncertainty</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-honda-d"><span class="lbl">View project</span><span class="sr"> for Evaluating Expansion Strategies Under Uncertainty</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="pc-panel" id="proj-honda-d">
         <div class="pd"><div class="pd-in">
           <p class="pd-ctx">Decision Analysis, LUMS. Group project for Honda Ring Road, a dealership in Lahore.</p>
-          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>A one-year-old dealership had PKR 700 million to put to work.</li><li>Options: expand the current site, buy or lease a new showroom, or keep the money in a bank.</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>An influence diagram and decision tree compared expected costs.</li><li>A 1,000-run Monte Carlo simulation in Palisade @RISK drew the yearly rent increase from 2%, 3% and 5%. Sensitivity analysis moved each rent input 25% either way.</li><li>Costs came from the owner for the current site, averaged property and rent listings for the new location, and a savings rate of about 6%.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>In 90% of simulations, yearly rent fell between PKR 6.14 million and PKR 6.26 million.</li><li>The ranking of the options held across the whole tested range.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Management gets a cost ranking that stays stable as rent assumptions move.</li><li>Caveat: the analysis covers initial spend and rent only. A long-term call also needs revenue, property appreciation, operating costs and the time value of money.</li></ul></div></div></div>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>A one-year-old dealership had PKR 700 million to put to work.</li><li>Options: expand the current site, buy or lease a new showroom, or keep the money in a bank.</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>An influence diagram and decision tree compared expected costs.</li><li>A 1,000-run Monte Carlo simulation in Palisade @RISK drew the yearly rent increase from 2%, 3% and 5%. Sensitivity analysis moved each rent input 25% either way.</li><li>Costs came from the owner for the current site, averaged property and rent listings for the new location, and a savings rate of about 6%.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Leasing had the lowest upfront cost.</li><li>In 90% of simulations, yearly rent fell between PKR 6.14 million and PKR 6.26 million.</li><li>The ranking of the options held across the whole tested range.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>Management gets a cost ranking that stays stable as rent assumptions move.</li><li>Caveat: the analysis covers initial spend and rent only. A long-term call also needs revenue, property appreciation, operating costs and the time value of money.</li></ul></div></div></div>
           <p class="pd-links"><a class="gh-proj" data-path="investment-risk-monte-carlo" href="#" hidden>View project on GitHub</a></p>
         </div></div>
       </div>
@@ -490,20 +454,15 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 
     <article class="pc sm" id="proj-staffing">
       <div class="pc-face">
-        <div class="pc-main">
           <h3 class="pc-title">Workforce Planning and Cost Optimization</h3>
-          <p class="pc-sum">Staffing a printing company's seven roles at minimum payroll, with a weekly day off for everyone.</p>
+          <p class="pc-sum">Optimizing staffing for a printing company&rsquo;s seven roles to minimize payroll while giving every worker a weekly day off.</p>
           <ul class="pc-tags" aria-label="Tools and methods"><li>Excel Solver</li><li>Integer programming</li></ul>
-        </div>
-        <div class="pc-side">
-          <p class="pc-find">Result: <b>23 employees</b>, PKR 485,500 a month.</p>
-          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-staffing-d"><span class="lbl">View details</span><span class="sr"> for Workforce Planning and Cost Optimization</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-staffing-d"><span class="lbl">View project</span><span class="sr"> for Workforce Planning and Cost Optimization</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="pc-panel" id="proj-staffing-d">
         <div class="pd"><div class="pd-in">
           <p class="pd-ctx">Introduction to Management Science, LUMS. Group project.</p>
-          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Every role had to be covered every day, with each worker getting one day off, at the lowest payroll.</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Integer programming in Excel Solver. The decision variables were the number of employees taking each weekly day off.</li><li>The objective was minimum total payroll, subject to minimum daily staffing for each role.</li><li>The owner of a small printing company shared roles, pay and the minimum workers needed on duty. Employees who can cover other roles were accounted for.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Four machine operators, five ink workers, five paper workers, two each in procurement, security and as helpers, and three foremen.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>A ready staffing plan that meets daily coverage at minimum payroll.</li><li>Caveats: roles were solved one at a time, and the plan has no allowance for sick days, leave or busy days.</li></ul></div></div></div>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Every role had to be covered every day, with each worker getting one day off, at the lowest payroll.</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Integer programming in Excel Solver. The decision variables were the number of employees taking each weekly day off.</li><li>The objective was minimum total payroll, subject to minimum daily staffing for each role.</li><li>The owner of a small printing company shared roles, pay and the minimum workers needed on duty. Employees who can cover other roles were accounted for.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>The plan needs 23 employees at PKR 485,500 a month: four machine operators, five ink workers, five paper workers, two each in procurement, security and as helpers, and three foremen.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>A ready staffing plan that meets daily coverage at minimum payroll.</li><li>Caveats: roles were solved one at a time, and the plan has no allowance for sick days, leave or busy days.</li></ul></div></div></div>
           <p class="pd-links"><a class="gh-proj" data-path="staffing-optimization" href="#" hidden>View project on GitHub</a></p>
         </div></div>
       </div>
@@ -511,20 +470,15 @@ details.more-info[open] .chev { transform: rotate(180deg); }
 
     <article class="pc sm" id="proj-nishat">
       <div class="pc-face">
-        <div class="pc-main">
           <h3 class="pc-title">Optimizing Delivery Routes for Nishat Linen</h3>
-          <p class="pc-sum">Routing three trucks from one warehouse to 11 Karachi branches over the shortest distance.</p>
+          <p class="pc-sum">Finding the shortest routes for three trucks delivering from one warehouse to 11 Karachi branches.</p>
           <ul class="pc-tags" aria-label="Tools and methods"><li>Savings matrix</li><li>Vehicle routing</li><li>Excel</li></ul>
-        </div>
-        <div class="pc-side">
-          <p class="pc-find">Farthest insertion gave the shortest route, <b>about 2%</b> under nearest neighbor.</p>
-          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-nishat-d"><span class="lbl">View details</span><span class="sr"> for Optimizing Delivery Routes for Nishat Linen</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
+          <button class="pc-btn" type="button" aria-expanded="false" aria-controls="proj-nishat-d"><span class="lbl">View project</span><span class="sr"> for Optimizing Delivery Routes for Nishat Linen</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="pc-panel" id="proj-nishat-d">
         <div class="pd"><div class="pd-in">
           <p class="pd-ctx">Supply Chain Management, LUMS. Group project.</p>
-          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Which branches should share a truck, and in what order should each truck stop, to keep total travel distance low?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Coordinates for the warehouse and 11 branches came from Google Maps, with each branch's order size in kilograms.</li><li>A savings matrix merged branch pairs from the largest saving down, keeping each truck under 1,100 kg.</li><li>Stops were sequenced with four methods: farthest insertion, nearest insertion, nearest neighbor and sweep.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Truck 1 serves branches 4, 6, 7, 8 and 9. Truck 2 serves 1, 2 and 3. Truck 3 serves 5, 10 and 11.</li><li>Against farthest insertion, nearest insertion was about 0.3% longer, sweep 2.0% and nearest neighbor 2.3%.</li><li>Distances come from map coordinates, so comparisons are relative rather than in kilometers.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>A concrete route plan with trucks running at 96% to 97% of capacity.</li><li>Caveats: straight-line distances ignore roads and traffic, the heuristics are not proven optimal, and more orders would need another vehicle.</li></ul></div></div></div>
+          <div class="pd-body"><div class="pd-secs"><div class="pd-sec"><h4>Problem</h4><ul><li>Which branches should share a truck, and in what order should each truck stop, to keep total travel distance low?</li></ul></div><div class="pd-sec"><h4>Approach</h4><ul><li>Coordinates for the warehouse and 11 branches came from Google Maps, with each branch's order size in kilograms.</li><li>A savings matrix merged branch pairs from the largest saving down, keeping each truck under 1,100 kg.</li><li>Stops were sequenced with four methods: farthest insertion, nearest insertion, nearest neighbor and sweep.</li></ul></div><div class="pd-sec"><h4>Findings</h4><ul><li>Truck 1 serves branches 4, 6, 7, 8 and 9. Truck 2 serves 1, 2 and 3. Truck 3 serves 5, 10 and 11.</li><li>Farthest insertion gave the shortest route. Against it, nearest insertion was about 0.3% longer, sweep 2.0% and nearest neighbor 2.3%.</li><li>Distances come from map coordinates, so comparisons are relative rather than in kilometers.</li></ul></div><div class="pd-sec"><h4>Impact</h4><ul><li>A concrete route plan with trucks running at 96% to 97% of capacity.</li><li>Caveats: straight-line distances ignore roads and traffic, the heuristics are not proven optimal, and more orders would need another vehicle.</li></ul></div></div></div>
           <p class="pd-links"><a class="gh-proj" data-path="supply-chain-routing" href="#" hidden>View project on GitHub</a></p>
         </div></div>
       </div>
@@ -739,7 +693,7 @@ var CONFIG = { github: "MahnoorA", repo: "Projects" };
     var b = card.querySelector(".pc-btn");
     card.classList.toggle("open", open);
     b.setAttribute("aria-expanded", String(open));
-    b.querySelector(".lbl").textContent = open ? "Hide details" : "View details";
+    b.querySelector(".lbl").textContent = open ? "Hide project" : "View project";
   }
   cards.forEach(function (c) {
     c.querySelector(".pc-btn").addEventListener("click", function () { setCard(c, !c.classList.contains("open")); });
